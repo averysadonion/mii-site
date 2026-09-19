@@ -7,11 +7,18 @@
 
 /**
  * How a channel behaves when activated.
- * - `internal`  navigates to a route inside the app (uses `path`)
- * - `external`  opens another site in a new tab (uses `href`)
- * - `download`  opens or downloads a file such as the resume (uses `href`)
+ *
+ * - `internal`     navigates to a route inside the app (uses `path`)
+ * - `external`     opens another site in a new tab (uses `href`)
+ * - `download`     opens or downloads a file such as the resume (uses `href`)
+ * - `identity`     the name / tagline tile; renders branding, not navigation
+ * - `placeholder`  an inert "coming soon" cell; not focusable, not clickable
+ *
+ * `identity` and `placeholder` extend the reference spec's three kinds so that
+ * every cell of the grid, including the two non-navigable ones in the mockup,
+ * lives in this file in display order.
  */
-export type ChannelKind = 'internal' | 'external' | 'download'
+export type ChannelKind = 'internal' | 'external' | 'download' | 'identity' | 'placeholder'
 
 /** One tile on the Wii-style menu grid. */
 export type Channel = {
