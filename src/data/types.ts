@@ -41,24 +41,70 @@ export type Channel = {
   featured?: boolean
 }
 
-/** One featured project, rendered as both a list entry and a detail view. */
-export type Project = {
-  /** URL segment, e.g. "x-tuner" for /projects/x-tuner. */
-  slug: string
-  name: string
-  /** One-sentence description shown in the project index. */
-  summary: string
-  /** The problem or motivation behind the project. */
-  problem: string
-  /** What Hani specifically built or contributed. */
-  contributions: string[]
-  /** Concrete technical or measurable results. */
-  outcomes: string[]
-  technologies: string[]
-  images: Array<{
+/** Which icon a card link renders. Add a case here to add a new icon. */
+export type CardLinkIcon = 'github' | 'chrome' | 'demo' | 'external'
+
+/** One small icon link in a card's header row, e.g. a repo or store listing. */
+export type CardLink = {
+  /** Accessible label, e.g. "X Tuner source on GitHub". Never just "link". */
+  label: string
+  href: string
+  icon: CardLinkIcon // TODO: include image asset
+}
+
+/**
+ * One content card. Used for BOTH projects and work experience.
+ *
+ * Layout follows docs/card_template.png:
+ *
+ *   ┌─────────────────────────┐
+ *   │        [ image ]        │
+ *   │                         │
+ *   │ Title | links     date  │
+ *   │ subtitle                │
+ *   │ description             │
+ *   └─────────────────────────┘
+ *
+ * The same five slots carry different meanings per context, which is what
+ * makes one type enough:
+ *
+ *              project                    experience
+ *   title      project name               company name
+ *   subtitle   technology stack           job title
+ *   date       "08/2026"                  "09/2025 - 04/2026"
+ *   links      repo, demo, store          usually none
+ *   image      project logo               company logo
+ */
+export type Card = {
+  /**
+   * Stable identifier. Doubles as the URL segment for cards that get their
+   * own route, e.g. id "x-tuner" serves /projects/x-tuner.
+   */
+  id: string
+  title: string
+  /** The italic line under the title: tech stack, or job title. */
+  subtitle: string
+  /** One to three sentences. The main body text of the card. */
+  description: string
+  /** Preformatted for display, e.g. "08/2026" or "09/2025 - Present". */
+  date: string
+  /** Logo or thumbnail. Omitted until real artwork exists. */
+  image?: {
     src: string
     alt: string
-  }>
-  repositoryUrl?: string
-  demoUrl?: string
+  }
+  /** Icon links shown beside the title. Omitted when there are none. */
+  links?: CardLink[]
+
+  /*
+   * Detail-view only. Cards rendered in a list ignore these; a full project
+   * detail page uses them. Experience cards normally leave them out.
+   */
+
+  /** The problem or motivation behind the project. */
+  problem?: string
+  /** What Hani specifically designed or built. */
+  contributions?: string[]
+  /** Concrete technical or measurable results. */
+  outcomes?: string[]
 }
