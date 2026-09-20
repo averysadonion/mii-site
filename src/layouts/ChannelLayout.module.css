@@ -1,0 +1,41 @@
+/* Structural only. Day 4 adds the grow-from-tile / crossfade transition. */
+
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  background-color: #ffffff;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #c8ced1;
+}
+
+.back {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #c8ced1;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.back:focus-visible {
+  outline: 3px solid #1db9de;
+  outline-offset: 2px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.content {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}

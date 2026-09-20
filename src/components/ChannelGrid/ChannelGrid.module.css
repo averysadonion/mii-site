@@ -1,0 +1,20 @@
+/* Structural only. Day 2 adds the real proportions and the tablet / mobile
+   breakpoints; this is just enough to see a 4 x 3 grid. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  list-style: none;
+}
+
+.cell {
+  display: flex;
+}
+
+.cell > * {
+  flex: 1;
+}

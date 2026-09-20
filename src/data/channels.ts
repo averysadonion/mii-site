@@ -64,6 +64,7 @@ export const channels: Channel[] = [
     title: 'GitHub',
     kind: 'external',
     artwork: 'github',
+    href: 'https://github.com/averysadonion',
     accent: '#24292f',
     ariaLabel: 'GitHub profile, opens in a new tab',
   },

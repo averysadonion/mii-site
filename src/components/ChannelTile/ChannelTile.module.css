@@ -1,0 +1,47 @@
+/* Structural only. Day 2 replaces this with the real Wii treatment. */
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  aspect-ratio: 16 / 10;
+  padding: 0.9rem;
+  border: 1px solid #c8ced1;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Visible focus ring, independent of hover, for keyboard users. */
+.tile:focus-visible {
+  outline: 3px solid #1db9de;
+  outline-offset: 2px;
+}
+
+.tile[data-kind='placeholder'],
+.tile[data-kind='unavailable'] {
+  background-color: #f3f5f6;
+  border-style: dashed;
+  color: #69757c;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.artwork {
+  flex: 1;
+}
+
+.placeholderMark {
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.placeholderText,
+.unavailableNote {
+  font-size: 0.8rem;
+  color: #69757c;
+}

@@ -1,0 +1,11 @@
+/* Structural only. Day 2 adds the pale background and horizontal texture. */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+}

@@ -1,0 +1,19 @@
+/* Structural only. Day 2 replaces this with the real Wii treatment. */
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #69757c;
+}
