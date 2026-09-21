@@ -15,5 +15,5 @@
 .tagline {
   margin: 0;
   font-size: 0.85rem;
-  color: #69757c;
+  color: var(--color-text-muted);
 }

@@ -1,9 +1,33 @@
-/* Structural only. Day 2 adds the pale background and horizontal texture. */
-
 .menu {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  /* dvh accounts for mobile browser chrome that shows and hides on scroll.
+     The vh line above is the fallback for browsers without dvh. */
+  min-height: 100dvh;
+
+  /*
+   * Two stacked layers, painted top-first:
+   *   1. fine horizontal banding — the Wii menu's subtle brushed texture
+   *   2. a soft vertical gradient, lightest at the top
+   * Both are gradients, so there is no image to download and it stays crisp
+   * at any zoom level.
+   */
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 55%) 0,
+      rgb(255 255 255 / 55%) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--color-background-top) 0%,
+      var(--color-background) 45%,
+      var(--color-background-bottom) 100%
+    );
+  background-attachment: fixed;
 }
 
 .main {

@@ -6,24 +6,25 @@
   gap: 0.35rem;
   aspect-ratio: 16 / 10;
   padding: 0.9rem;
-  border: 1px solid #c8ced1;
-  border-radius: 12px;
-  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-channel);
+  background-color: var(--color-surface);
   color: inherit;
   text-decoration: none;
+  opacity: 80%;
 }
 
 /* Visible focus ring, independent of hover, for keyboard users. */
 .tile:focus-visible {
-  outline: 3px solid #1db9de;
+  outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 .tile[data-kind='placeholder'],
 .tile[data-kind='unavailable'] {
-  background-color: #f3f5f6;
+  background-color: var(--color-background);
   border-style: dashed;
-  color: #69757c;
+  color: var(--color-text-muted);
 }
 
 .title {
@@ -43,5 +44,5 @@
 .placeholderText,
 .unavailableNote {
   font-size: 0.8rem;
-  color: #69757c;
+  color: var(--color-text-muted);
 }

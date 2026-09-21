@@ -33,8 +33,18 @@ export type Channel = {
   href?: string
   /** Key identifying which artwork this tile renders. */
   artwork: string
-  /** Optional accent colour override for this tile. */
+  /**
+   * This tile's accent. On a "light" tile it colours the icon; on a "solid"
+   * tile it fills the whole surface. Any CSS colour, including a token
+   * reference such as "var(--icon-slate)".
+   */
   accent?: string
+  /**
+   * How `accent` is applied.
+   * - `light` (default) white tile, accent-coloured icon
+   * - `solid`           accent fills the tile and content flips to white
+   */
+  surface?: 'light' | 'solid'
   /** Screen-reader label, always present even when the artwork has text. */
   ariaLabel: string
   /** Marks a tile for extra visual emphasis on the grid. */

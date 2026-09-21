@@ -1,0 +1,86 @@
+/**
+ * Design tokens.
+ *
+ * Every colour, radius, shadow and duration in the app comes from here. No
+ * component stylesheet should contain a raw hex value — that way the whole
+ * palette can be retuned from one file.
+ *
+ * Base values come from the reference document's "Visual design tokens" block;
+ * the spacing, z-index and tile-tint scales are additions.
+ */
+
+:root {
+  /* ---- Colour ---- */
+  --color-background: #f3f5f6;
+  --color-surface: #ffffff;
+  --color-accent: #1db9de;
+  --color-accent-dark: #087e9c;
+  --color-text: #20272b;
+  --color-text-muted: #69757c;
+  --color-border: #c8ced1;
+
+  /* Endpoints of the page's vertical background wash. */
+  --color-background-top: #fafbfc;
+  --color-background-bottom: #e8ecee;
+
+  /* Tile headings in the mockup are a deeper navy than body text. */
+  --color-heading: #1a3055;
+  /* Text colour used on top of a solid-accent tile. */
+  --color-on-solid: #ffffff;
+
+  /* ---- Channel icon colours ----
+     The mockup's icons are mostly a medium blue, with a few in dark grey.
+     A channel picks one via `accent` in channels.ts. */
+  --icon-blue: #4a9fd5;
+  --icon-slate: #5b6770;
+
+  /* Used by any tile that sets no accent of its own. */
+  --tile-accent: var(--icon-blue);
+
+  /* ---- Type ---- */
+  --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Seven-segment face, used only by the dock clock. */
+  --font-clock: 'DSEG7 Classic', 'Courier New', monospace;
+
+  /* ---- Geometry ---- */
+  --radius-channel: 22px;
+  --radius-detail: 28px;
+  --radius-pill: 999px;
+
+  /* Tile width : height, measured from Wii_Mockup.png. */
+  --aspect-channel: 1.85;
+
+  /* ---- Spacing ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* ---- Elevation ---- */
+  --shadow-channel: 0 3px 10px rgb(32 39 43 / 14%);
+  --shadow-channel-active: 0 8px 24px rgb(29 185 222 / 24%);
+  --shadow-dock: 0 -2px 12px rgb(32 39 43 / 8%);
+
+  /* ---- Motion ---- */
+  --motion-fast: 160ms;
+  --motion-standard: 240ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* ---- Layering ---- */
+  --z-dock: 20;
+  --z-panel: 30;
+}
+
+/*
+ * Visitors who have asked their OS to reduce motion get no transitions at all.
+ * Setting the durations to zero here means every component that uses these
+ * tokens is covered without repeating the media query in each stylesheet.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+  }
+}

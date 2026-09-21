@@ -44,6 +44,7 @@ export const channels: Channel[] = [
     kind: 'internal',
     path: '/experience',
     artwork: 'experience',
+    accent: 'var(--icon-slate)',
     ariaLabel: 'Experience channel',
   },
 
@@ -59,13 +60,12 @@ export const channels: Channel[] = [
   },
   {
     id: 'github',
-    // TODO: add GitHub profile URL. Intentionally omitted rather than guessed.
-    // The tile renders in a disabled state until `href` is filled in.
     title: 'GitHub',
     kind: 'external',
     artwork: 'github',
     href: 'https://github.com/averysadonion',
     accent: '#24292f',
+    surface: 'solid',
     ariaLabel: 'GitHub profile, opens in a new tab',
   },
   {
@@ -75,6 +75,7 @@ export const channels: Channel[] = [
     kind: 'external',
     artwork: 'linkedin',
     accent: '#0a66c2',
+    surface: 'solid',
     ariaLabel: 'LinkedIn profile, opens in a new tab',
   },
   {
@@ -93,6 +94,7 @@ export const channels: Channel[] = [
     kind: 'internal',
     path: '/interests',
     artwork: 'interests',
+    accent: 'var(--icon-slate)',
     ariaLabel: 'Interests channel',
   },
   {
