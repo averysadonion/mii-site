@@ -1,5 +1,29 @@
-/* Structural only. Day 2 adds the real proportions and the tablet / mobile
-   breakpoints; this is just enough to see a 4 x 3 grid. */
+/**
+ * ============================================================================
+ * GUIDE: Batch 2d (proportions) and Batch 3c (breakpoints).
+ * ============================================================================
+ *
+ * BATCH 2d — tune against docs/Wii_Mockup.png. Tiles should read as broad, with
+ * gaps noticeably tighter than the current 0.75rem. `max-width` controls how
+ * wide the grid gets on a large monitor; the mockup's tiles stay generous
+ * rather than stretching edge to edge.
+ *
+ * BATCH 3c — add the two breakpoints:
+ *
+ *     >= 1024px   4 columns   (the default rule below)
+ *     700-1023px  3 columns
+ *     < 700px     2 columns, labels always visible
+ *
+ * This file is desktop-first, so use @media (max-width: ...) overrides and stay
+ * in that direction. Mixing min-width and max-width in one file makes the
+ * cascade hard to follow.
+ *
+ * Titles are already always visible, so the "labels visible" requirement is met
+ * — but check the title font size still reads at two columns on a 320px screen.
+ *
+ * MUST HOLD AT 320px with no horizontal scrollbar. Usual culprits: a fixed
+ * min-width, oversized padding, and long unbroken words in a heading.
+ */
 
 .grid {
   display: grid;

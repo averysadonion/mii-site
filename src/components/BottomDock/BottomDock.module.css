@@ -1,4 +1,33 @@
-/* Structural only. Day 2 adds the curved cyan-edged dock surface. */
+/**
+ * ============================================================================
+ * GUIDE: Batch 3a / 3b (dock surface + controls), Batch 3c (mobile).
+ * ============================================================================
+ *
+ * 3a — SURFACE
+ *   .dock needs `position: relative` so the SVG can be absolutely positioned
+ *   inside it, and enough height for the curve to be visible. Drop the flat
+ *   `border-top` once the SVG draws the cyan edge, or you'll have two lines.
+ *   Give the SVG a z-index below the content, or it will cover the controls.
+ *
+ * 3b — CONTROLS
+ *   .control becomes a large circle: equal width and height plus
+ *   border-radius: 50%, a cyan ring, and the text label beneath the circle
+ *   rather than inside it. Keep the :focus-visible rule — it is the only
+ *   keyboard affordance these have.
+ *
+ * 3b — CLOCK
+ *   .time gets font-family: var(--font-clock). Add a separate class for the
+ *   meridiem ("PM") that stays in the body font — see the formatToParts note
+ *   in BottomDock.tsx for why they must be split.
+ *
+ *   `font-variant-numeric: tabular-nums` below is still worth keeping for the
+ *   date; DSEG7 is already fixed-width so it does nothing for the time.
+ *
+ * 3c — MOBILE (< 700px)
+ *   Flatten the curve: hide the SVG and restore a straight cyan top border,
+ *   shrink the controls, and reduce the clock size. Use @media (max-width: ...)
+ *   to match the direction used in ChannelGrid.module.css.
+ */
 
 .dock {
   position: sticky;

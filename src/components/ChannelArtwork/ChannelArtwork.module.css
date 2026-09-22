@@ -1,0 +1,15 @@
+/**
+ * ============================================================================
+ * GUIDE: Batch 2a. Stub — add rules as you need them.
+ * ============================================================================
+ *
+ * You may not need this file at all. If ChannelTile.module.css can size and
+ * colour the icon from the parent, delete this file and its import.
+ *
+ * Reach for it if you want the icon to have its own wrapper behaviour, e.g.
+ * a fixed box the icon centres inside so tiles stay aligned when icons have
+ * different intrinsic widths.
+ *
+ * REMINDER: do not set a colour here. The icon inherits `currentColor` from
+ * the tile, which is what lets `accent` tint it per channel.
+ */

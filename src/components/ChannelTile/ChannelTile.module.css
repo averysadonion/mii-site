@@ -1,23 +1,54 @@
-/* Structural only. Day 2 replaces this with the real Wii treatment. */
+/**
+ * ============================================================================
+ * GUIDE: Batch 2c. The tile's Wii treatment.
+ * ============================================================================
+ *
+ * WHAT TO CHANGE, in order:
+ *
+ * 4. SOLID TILES — GitHub and LinkedIn set surface: 'solid' in channels.ts.
+ *    Once Batch 2b puts data-surface on the element, target them with:
+ *      .tile[data-surface='solid'] { ... }
+ *    Background becomes var(--tile-accent); text and icon become
+ *    var(--color-on-solid). Both brand colours pass contrast against white.
+ *
+ * LEAVE ALONE: the placeholder / unavailable rules below. Dashed and muted is
+ * correct — those should not read as destinations.
+ */
 
 .tile {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: var(--aspect-channel);
   padding: 0.9rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-channel);
   background-color: var(--color-surface);
-  color: inherit;
+  color: var(--tile-accent);
   text-decoration: none;
+  box-shadow: var(--shadow-channel);
+  /* property duration timing delay behaviour*/
+  transition: transform, box-shadow, border-color var(--motion-fast) var(--ease-out);
+  /*
+   * GUIDE: `opacity` fades the WHOLE tile — border, title and icon together —
+   * so it also lowers text contrast, which the Day 5 accessibility pass checks.
+   * If the goal is a softer surface rather than faded text, set alpha on the
+   * background colour only, e.g. `background-color: rgb(255 255 255 / 80%)`,
+   * and leave opacity at 1.
+   *
+   * Opacity also creates a new stacking context, which can interfere with the
+   * hover `transform` and `box-shadow` you add in step 3.
+   */
   opacity: 80%;
 }
 
-/* Visible focus ring, independent of hover, for keyboard users. */
-.tile:focus-visible {
+/* TODO: make only the highlighted border translate instead of the whole tile */
+/* hovering on tile, highlight border*/
+.tile:focus-visible,
+.tile:not([data-kind='placeholder'], [data-kind='unavailable']):hover {
+  transform: translateY(-3px);
   outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
+  box-shadow: var(--shadow-channel-active);
 }
 
 .tile[data-kind='placeholder'],

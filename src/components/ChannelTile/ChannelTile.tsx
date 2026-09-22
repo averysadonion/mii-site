@@ -2,6 +2,8 @@ import { Link } from 'react-router'
 import type { Channel } from '../../data/types'
 import { IdentityHeader } from '../IdentityHeader/IdentityHeader'
 import styles from './ChannelTile.module.css'
+import {getIcon} from '../ChannelArtwork/ChannelArtwork'
+import type { CSSProperties } from 'react'
 
 type ChannelTileProps = {
   channel: Channel
@@ -12,7 +14,9 @@ function TileFace({ channel }: ChannelTileProps) {
   return (
     <>
       <span className={styles.title}>{channel.title}</span>
-      {/* TODO: Day 2 renders real artwork keyed off channel.artwork. */}
+      {
+        getIcon(channel.artwork)
+      }
       <span className={styles.artwork} aria-hidden="true" />
     </>
   )
@@ -27,11 +31,51 @@ function TileFace({ channel }: ChannelTileProps) {
  * for free, with no key handlers of our own.
  */
 export function ChannelTile({ channel }: ChannelTileProps) {
+  /*
+   * ==========================================================================
+   * GUIDE (Batch 2b, step 2): build the shared tile props here.
+   * ==========================================================================
+   *
+   * Every branch below repeats className and aria-label, and now needs two more
+   * things: the accent custom property and a data-surface attribute. Build that
+   * object ONCE here and spread it into each branch with {...tileProps}, so the
+   * branches cannot drift apart.
+   *
+   * What it needs to carry:
+   *   className      styles.tile
+   *   aria-label     channel.ariaLabel
+   *   data-surface   channel.surface  (CSS targets [data-surface='solid'])
+   *   style          the --tile-accent custom property
+   *
+   * THE TYPESCRIPT GOTCHA — React's CSSProperties deliberately has no index
+   * signature (see the explanation at @types/react/index.d.ts:2571), so a
+   * custom property needs a type assertion:
+   *
+   *   import type { CSSProperties } from 'react'
+   *   style={{ '--tile-accent': channel.accent } as CSSProperties}
+   *
+   * Without it: "Object literal may only specify known properties."
+   *
+   * Guard for channels with no accent — `identity`, `coming-soon` and most
+   * internal tiles have none, and should fall back to the token default rather
+   * than getting `--tile-accent: undefined`.
+   *
+   * DO NOT change the switch itself. It already produces the correct elements,
+   * focus rings, disabled states and aria-hidden. Only what goes INTO each
+   * element changes.
+   */
+
+
+  const TileProps = {
+    className: styles.tile,
+    'data-surface': channel.surface,
+    style: { '--tile-accent': channel.accent} as CSSProperties
+  }
   switch (channel.kind) {
     // Branding cell. Not a link, not focusable.
     case 'identity':
       return (
-        <div className={styles.tile} data-kind="identity">
+        <div {...TileProps} data-kind="identity">
           <IdentityHeader />
         </div>
       )
@@ -40,7 +84,7 @@ export function ChannelTile({ channel }: ChannelTileProps) {
     // announcing an empty slot is noise rather than information.
     case 'placeholder':
       return (
-        <div className={styles.tile} data-kind="placeholder" aria-hidden="true">
+        <div {...TileProps} data-kind="placeholder" aria-hidden="true">
           <span className={styles.placeholderMark}>+</span>
           <span className={styles.placeholderText}>{channel.title}</span>
         </div>
@@ -50,7 +94,7 @@ export function ChannelTile({ channel }: ChannelTileProps) {
     case 'internal':
       if (!channel.path) return <UnavailableTile channel={channel} />
       return (
-        <Link to={channel.path} className={styles.tile} aria-label={channel.ariaLabel}>
+        <Link to={channel.path} {...TileProps} aria-label={channel.ariaLabel}>
           <TileFace channel={channel} />
         </Link>
       )
@@ -62,11 +106,16 @@ export function ChannelTile({ channel }: ChannelTileProps) {
       return (
         <a
           href={channel.href}
-          className={styles.tile}
+          {...TileProps}
           target="_blank"
           rel="noreferrer"
           aria-label={channel.ariaLabel}
-          style={channel.accent ? { borderColor: channel.accent } : undefined}
+          /*
+           * GUIDE (Batch 2b, step 3): DELETE this style line. Under the new
+           * model `accent` is an icon tint or a full surface fill — never a
+           * border colour. It is replaced by --tile-accent in tileProps above.
+           */
+          //style={channel.accent ? { borderColor: channel.accent } : undefined}
         >
           <TileFace channel={channel} />
         </a>
@@ -79,7 +128,7 @@ export function ChannelTile({ channel }: ChannelTileProps) {
       return (
         <a
           href={channel.href}
-          className={styles.tile}
+          {...TileProps}
           target="_blank"
           rel="noreferrer"
           aria-label={channel.ariaLabel}
