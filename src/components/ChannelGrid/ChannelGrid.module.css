@@ -28,8 +28,8 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-  max-width: 1100px;
+  gap: 0.55rem;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 1.5rem;
   list-style: none;
