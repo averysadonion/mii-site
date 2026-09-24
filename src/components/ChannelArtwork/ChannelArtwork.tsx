@@ -15,14 +15,25 @@
  * STEP 1 — build the lookup
  *   Import the icons you need from 'lucide-react' and map each artwork key to a
  *   component. Keys currently used in channels.ts:
- * 
+ *
  */
 
-import { User, CodeXml, Briefcase, FileText, Images, Gamepad2, Mail, House, BuildingComplex, CirclePlus} from 'lucide-react'
+import {
+  User,
+  CodeXml,
+  Briefcase,
+  FileText,
+  Images,
+  Gamepad2,
+  Mail,
+  House,
+  BuildingComplex,
+  CirclePlus,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { ReactElement } from 'react'
 
- /**
+/**
  *     identity  about  projects  experience  resume  github
  *     linkedin  media  interests digital-onion  contact  coming-soon
  *
@@ -31,35 +42,35 @@ import type { ReactElement } from 'react'
  *
  *   Type the object so a typo is caught at compile time. `LucideIcon` is
  *   exported from 'lucide-react' and is the right type for the values.
- * 
- * 
  *
- * 
+ *
+ *
+ *
  */
 //TODO: set colors and sizes
 const ICONS: Record<string, LucideIcon> = {
-    'identity': User, //TODO: create mii image for this tile
-    'about': House,
-    'projects': CodeXml,
-    'experience': Briefcase,
-    'resume': FileText,
-    'media': Images,
-    'interests': Gamepad2,
-    'digital-onion': BuildingComplex,
-    'contact': Mail,
-    'coming-soon': CirclePlus
+  identity: User, //TODO: create mii image for this tile
+  about: House,
+  projects: CodeXml,
+  experience: Briefcase,
+  resume: FileText,
+  media: Images,
+  interests: Gamepad2,
+  'digital-onion': BuildingComplex,
+  contact: Mail,
+  'coming-soon': CirclePlus,
 }
 
 // return rendered icon
-export function getIcon(artwork: string): ReactElement | null{
-    const Icon = ICONS[artwork]
-    return Icon ? <Icon />: null
+export function getIcon(artwork: string): ReactElement | null {
+  const Icon = ICONS[artwork]
+  return Icon ? <Icon /> : null
 }
 
- /** 
- * 
- * 
- * 
+/**
+ *
+ *
+ *
  *
  * STEP 2 — render it
  *   THE GOTCHA: JSX decides "HTML tag" vs "component" by CAPITALISATION.
@@ -93,4 +104,3 @@ export function getIcon(artwork: string): ReactElement | null{
  *   TODO: `digital-onion` has no sensible Lucide equivalent. Use a neutral
  *   placeholder and leave this TODO rather than inventing a logo.
  */
-

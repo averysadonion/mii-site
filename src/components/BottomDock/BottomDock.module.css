@@ -3,22 +3,12 @@
  * GUIDE: Batch 3a / 3b (dock surface + controls), Batch 3c (mobile).
  * ============================================================================
  *
- * 3a — SURFACE
- *   .dock needs `position: relative` so the SVG can be absolutely positioned
- *   inside it, and enough height for the curve to be visible. Drop the flat
- *   `border-top` once the SVG draws the cyan edge, or you'll have two lines.
- *   Give the SVG a z-index below the content, or it will cover the controls.
- *
  * 3b — CONTROLS
  *   .control becomes a large circle: equal width and height plus
  *   border-radius: 50%, a cyan ring, and the text label beneath the circle
  *   rather than inside it. Keep the :focus-visible rule — it is the only
  *   keyboard affordance these have.
  *
- * 3b — CLOCK
- *   .time gets font-family: var(--font-clock). Add a separate class for the
- *   meridiem ("PM") that stays in the body font — see the formatToParts note
- *   in BottomDock.tsx for why they must be split.
  *
  *   `font-variant-numeric: tabular-nums` below is still worth keeping for the
  *   date; DSEG7 is already fixed-width so it does nothing for the time.
@@ -30,23 +20,70 @@
  */
 
 .dock {
-  position: sticky;
+  /*
+   * Where the cyan line sits, as a fraction of the dock's height.
+   *
+   * The SVG path dips to y=48 in a 120-unit viewBox and is stretched with
+   * preserveAspectRatio="none", so the line is always at 48/120 = 40% of the
+   * dock height, whatever that height is. The clock reads this same value to
+   * split the time above the line from the date below it.
+   *
+   * If you move the dip in DOCK_EDGE, update this to match: dipY / 120.
+   */
+  --dip-line: 40%;
+
+  position: relative;
+  min-height: 9rem;
   bottom: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 1.5rem;
-  border-top: 2px solid var(--color-accent);
-  background-color: var(--color-surface);
+
+  /*
+   * No VERTICAL padding here, deliberately.
+   *
+   * .curve is absolutely positioned, so it fills the dock's padding box — the
+   * whole dock. .clock is a normal flex child, so it is confined to the
+   * content box. Vertical padding would make those two boxes different
+   * heights, and the clock's 40% would no longer land on the SVG's 40%.
+   * The controls carry their own vertical padding instead.
+   */
+  padding: 0 1.5rem;
+}
+
+.curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.curveFill {
+  fill: var(--color-surface);
+}
+
+.curveEdge {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3px;
 }
 
 .control {
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  /* Vertical padding lives here now rather than on .dock — see the note there. */
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
   color: inherit;
   text-decoration: none;
+  position: relative;
+  z-index: 1;
 }
 
 .control:focus-visible {
@@ -55,19 +92,41 @@
 }
 
 .clock {
+  /* Stretch to the dock's full height so the percentage below has a definite
+     height to resolve against. */
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   align-items: center;
-  line-height: 1.2;
+  /* Above .curve, which sits at z-index 0. */
+  position: relative;
+  z-index: 1;
 }
 
 .time {
-  font-size: 1.5rem;
+  /*
+   * Occupy exactly the space above the cyan line.
+   *
+   * In a column flex container flex-basis IS the height, and `0 0` disables
+   * grow and shrink so the boundary cannot drift when the string's width
+   * changes or the DSEG7 font finishes loading.
+   */
+  flex: 0 0 var(--dip-line);
+  /* Push the digits to the bottom of that box, so they rest on the line. */
+  display: flex;
+  align-items: flex-end;
+  font-size: 2.5rem;
   font-weight: 700;
+  font-family: var(--font-clock);
   font-variant-numeric: tabular-nums;
+  line-height: 1;
+  padding-bottom: 0.35rem;
+  color: var(--color-text-muted);
 }
 
 .date {
-  font-size: 0.8rem;
+  /* Takes the remaining 60%, so it starts just below the line. */
+  padding-top: 0.35rem;
+  font-size: 1.5rem;
   color: var(--color-text-muted);
 }

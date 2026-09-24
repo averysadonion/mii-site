@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import type { Channel } from '../../data/types'
 import { IdentityHeader } from '../IdentityHeader/IdentityHeader'
 import styles from './ChannelTile.module.css'
-import {getIcon} from '../ChannelArtwork/ChannelArtwork'
+import { getIcon } from '../ChannelArtwork/ChannelArtwork'
 import type { CSSProperties } from 'react'
 
 type ChannelTileProps = {
@@ -14,9 +14,7 @@ function TileFace({ channel }: ChannelTileProps) {
   return (
     <>
       <span className={styles.title}>{channel.title}</span>
-      {
-        getIcon(channel.artwork)
-      }
+      {getIcon(channel.artwork)}
       <span className={styles.artwork} aria-hidden="true" />
     </>
   )
@@ -65,11 +63,10 @@ export function ChannelTile({ channel }: ChannelTileProps) {
    * element changes.
    */
 
-
   const TileProps = {
     className: styles.tile,
     'data-surface': channel.surface,
-    style: { '--tile-accent': channel.accent} as CSSProperties
+    style: { '--tile-accent': channel.accent } as CSSProperties,
   }
   switch (channel.kind) {
     // Branding cell. Not a link, not focusable.
