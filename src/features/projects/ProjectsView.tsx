@@ -1,6 +1,7 @@
 import { projects } from '../../data/projects'
 import { ChannelLayout } from '../../layouts/ChannelLayout'
 import { Card } from '../../components/Card/Card'
+import styles from './ProjectsView.module.css'
 
 /**
  * Index of featured projects. Each entry links to its own detail route.
@@ -13,7 +14,7 @@ export function ProjectsView() {
   return (
     
     <ChannelLayout title="Projects">
-      <ul>
+      <ul className={styles.scrollMenu}>
         {/**
          * Cards are presented via horizontal scroll view which can be 
          * progressed using the arrow icons
