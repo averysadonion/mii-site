@@ -1,4 +1,7 @@
 import type { Card } from './types'
+import XTunerLogo from '../assets/logos/tuner.png'
+import GithubIcon from '../assets/logos/github-black.svg'
+import ChromeIcon from '../assets/logos/chrome.svg'
 
 /**
  * Featured project content, as Card objects.
@@ -19,20 +22,19 @@ export const projects: Card[] = [
   {
     id: 'x-tuner',
     title: 'X Tuner',
+    image: {
+      src: XTunerLogo,
+      alt: "X Tuner Logo"
+    },
     subtitle: 'TypeScript, React, Python, scikit-learn',
     description:
       'Built a Chrome extension that filters ragebait and negative X content in real time using a local inference text classifier.',
     date: '08/2026',
-    // TODO: add the X Tuner logo to src/assets and reference it here.
-    // TODO: add repo and Chrome Web Store URLs, then restore the two links
-    // drawn in the card mockup:
-    //   links: [
-    //     { label: 'X Tuner source on GitHub', href: '…', icon: 'github' },
-    //     { label: 'X Tuner on the Chrome Web Store', href: '…', icon: 'chrome' },
-    //   ],
-    problem: 'TODO: what problem or frustration prompted building this.',
-    contributions: ['TODO: what Hani specifically designed and built.'],
-    outcomes: ['TODO: two or three concrete technical or measurable results.'],
+    links: [
+      { label: 'Github', href: 'https://github.com/averysadonion/x-tuner', icon: GithubIcon },
+      { label: 'Chrome Store Download', href: 'https://chromewebstore.google.com/', icon: ChromeIcon}
+
+    ],
   },
   {
     id: 'holochess',

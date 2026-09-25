@@ -1,19 +1,26 @@
-import { Link } from 'react-router'
 import { projects } from '../../data/projects'
 import { ChannelLayout } from '../../layouts/ChannelLayout'
+import { Card } from '../../components/Card/Card'
 
-/** Index of featured projects. Each entry links to its own detail route. */
+/**
+ * Index of featured projects. Each entry links to its own detail route.
+ *
+ * Card owns the linking, so this view only supplies the data and the list
+ * semantics — the <ul>/<li> is what makes a screen reader announce
+ * "list, 3 items".
+ */
 export function ProjectsView() {
   return (
+    
     <ChannelLayout title="Projects">
       <ul>
+        {/**
+         * Cards are presented via horizontal scroll view which can be 
+         * progressed using the arrow icons
+         */}
         {projects.map((project) => (
           <li key={project.id}>
-            <h3>
-              <Link to={`/projects/${project.id}`}>{project.title}</Link>
-            </h3>
-            <p>{project.subtitle}</p>
-            <p>{project.description}</p>
+            <Card card={project} to={`/projects/${project.id}`} />
           </li>
         ))}
       </ul>

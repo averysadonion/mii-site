@@ -51,15 +51,13 @@ export type Channel = {
   featured?: boolean
 }
 
-/** Which icon a card link renders. Add a case here to add a new icon. */
-export type CardLinkIcon = 'github' | 'chrome' | 'demo' | 'external'
 
 /** One small icon link in a card's header row, e.g. a repo or store listing. */
 export type CardLink = {
   /** Accessible label, e.g. "X Tuner source on GitHub". Never just "link". */
   label: string
   href: string
-  icon: CardLinkIcon // TODO: include image asset
+  icon: string
 }
 
 /**

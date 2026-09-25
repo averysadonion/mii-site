@@ -48,6 +48,19 @@ import type { ReactElement } from 'react'
  *
  */
 //TODO: set colors and sizes
+/*
+ * GUIDE (Batch 1a): `github` and `linkedin` are missing from this map, so those
+ * two tiles currently render with no icon. Lucide v1 dropped brand marks, and
+ * these are handled as ASSET FILES rather than components.
+ *
+ * They can't live in this map — its values are LucideIcon components, and a
+ * masked <span> is not one. Handle them as a separate branch in getIcon: check
+ * for the brand keys first, fall through to this map otherwise.
+ *
+ * Both need to recolour (dark on a white card, white on their own solid tile),
+ * so mask the SVG and fill it with currentColor rather than shipping two files.
+ * See the LINK ICONS section in Card.module.css for the exact CSS.
+ */
 const ICONS: Record<string, LucideIcon> = {
   identity: User, //TODO: create mii image for this tile
   about: House,

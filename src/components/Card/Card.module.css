@@ -1,0 +1,279 @@
+/**
+ * ============================================================================
+ * GUIDE: Batch 1b / 1c. Stub — add rules as you build the component.
+ * ============================================================================
+ *
+ * Use the existing tokens throughout. The card should read as the same design
+ * language as the channel tiles: --color-surface, --color-border,
+ * --radius-detail, --shadow-channel, --color-heading, --color-text-muted.
+ *
+ * ---------------------------------------------------------------------------
+ * THE OVERLAY PATTERN (step 3 in Card.tsx) — the non-obvious part
+ * ---------------------------------------------------------------------------
+ *
+ *   .card {
+ *     position: relative;          ← the overlay anchors to this
+ *   }
+ *
+ *   .title a::after {
+ *     content: '';
+ *     position: absolute;
+ *     inset: 0;                    ← stretches the title's link over the card
+ *   }
+ *
+ *   .links {
+ *     position: relative;
+ *     z-index: 1;                  ← lifts icon links ABOVE that overlay
+ *   }
+ *
+ * Without the z-index on .links, the invisible overlay covers the icon links
+ * and they become unclickable — the classic failure of this pattern.
+ *
+ * ---------------------------------------------------------------------------
+ * HOVER AND FOCUS
+ * ---------------------------------------------------------------------------
+ * Because the real link is the title rather than the card, the card cannot use
+ * its own :hover to detect interest. Drive it from the container:
+ *
+ *   .card:has(a:hover),
+ *   .card:focus-within { ... }
+ *
+ * :focus-within is what makes keyboard match mouse — without it, tabbing to the
+ * title highlights nothing and the card appears unresponsive.
+ *
+ * The mockup's selected state is a bright cyan glow. Reuse --color-accent and
+ * --shadow-channel-active so it matches the tiles rather than inventing a
+ * second highlight style.
+ *
+ * Use var(--motion-fast) and var(--ease-out) for transitions — tokens.css
+ * zeroes those under prefers-reduced-motion, so you need no media query here.
+ *
+ * ---------------------------------------------------------------------------
+ * LINK ICONS (batch 1a)
+ * ---------------------------------------------------------------------------
+ * The GitHub mark must be dark on a white card but white on the solid GitHub
+ * channel tile. Rather than shipping two files, mask one and let currentColor
+ * fill it:
+ *
+ *   .brandIcon {
+ *     mask-image: url('../../assets/icons/github.svg');
+ *     mask-size: contain;
+ *     mask-repeat: no-repeat;
+ *     background-color: currentColor;   ← this is what you actually see
+ *     width: 1.25rem;
+ *     height: 1.25rem;
+ *   }
+ *
+ * The SVG is only a stencil here — its own colours are discarded. That is why
+ * this works for GitHub and LinkedIn but NOT for Chrome: a multicolour logo
+ * masked this way collapses to one flat colour. Chrome stays a plain <img>.
+ *
+ * ---------------------------------------------------------------------------
+ * RESPONSIVE
+ * ---------------------------------------------------------------------------
+ * These sit inside ChannelLayout's 760px content column. Decide whether the
+ * list is one column or a grid, and keep it usable at 320px — same constraint
+ * as the channel grid.
+ */
+
+/* ===========================================================================
+ * STEP 1 — card shell and media frame. DONE.
+ * ===========================================================================*/
+
+.card {
+  display: flex;
+  flex-direction: column;
+  max-width: 30rem;
+  min-height: 30rem;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-detail);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-channel);
+  /* Anchors the STEP 3 overlay. Harmless until then. */
+  position: relative;
+  align-items: stretch;
+
+}
+
+.card:hover {
+    border: 3px solid var(--color-accent);
+    box-shadow: var(--shadow-channel-active);
+}
+
+.media {
+  /*
+   * The frame's height comes from this ratio, NOT from the image. That means
+   * the space is already reserved before the image decodes, so nothing below
+   * the card jumps when it loads.
+   */
+  aspect-ratio: 1.5;
+
+  /*
+   * Narrower than the card, and centred.
+   *
+   * `width: 100%` is load-bearing, not decorative. .card is a flex column, so
+   * without an explicit width the frame sizes to its CONTENT — and most cards
+   * have no image yet, so it would collapse to nothing and vanish. The 100%
+   * makes it fill the card, max-width caps it, and the auto inline margins
+   * absorb the leftover space on both sides to centre it.
+   *
+   * max-width is the knob: lower it for a smaller frame.
+   */
+  width: 100%;
+  max-width: 20rem;
+  margin-inline: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--color-accent);
+  /* One step tighter than the card's own corners, as in the mockup. */
+  border-radius: var(--radius-channel);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-background-top),
+    var(--color-background)
+  );
+  /* Keeps a large logo inside the rounded corners. */
+  overflow: hidden;
+}
+
+
+
+.image {
+  /*
+   * `contain` scales the logo to fit without cropping or distorting it, and
+   * the max-* values keep it from filling the frame edge to edge.
+   *
+   * Raised from 70% now that the frame itself is smaller — otherwise the logo
+   * ends up tiny inside an already-modest box.
+   */
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+}
+
+/* ===========================================================================
+ * STEP 2 — header, subtitle, description. DONE.
+ * ===========================================================================*/
+
+/*
+ * Groups the header row with the subtitle so those two sit tight together,
+ * while .card's own gap keeps the description further away. Matches the
+ * mockup, where the subtitle hugs the title.
+ */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-heading);
+}
+
+/*
+ * The divider bar from the mockup is this border, not a separate element.
+ * Because the whole <ul> is only rendered when links exist, the divider
+ * appears and disappears with them — nothing to keep in sync.
+ */
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-2);
+  list-style: none;
+  border-left: 1px solid var(--color-border);
+
+  /* STEP 3: lifts these above the title's click overlay. Harmless until then. */
+  position: relative;
+  z-index: 1;
+}
+
+.link {
+  display: flex;
+  color: var(--color-text-muted);
+}
+
+.link:hover {
+  color: var(--color-heading);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/*
+ * Sized but invisible until the icon assets land (batch 1a). Add the mask
+ * per icon then — the background-color below is what you will actually see,
+ * with the SVG acting only as a stencil:
+ *
+ *   .linkIcon[data-icon='github']   { mask-image: url('../../assets/icons/github.svg'); }
+ *   .linkIcon[data-icon='demo']     { mask-image: url('../../assets/icons/demo.svg'); }
+ *
+ * Chrome is multicolour and cannot be masked — render that one as an <img>
+ * in the component instead.
+ */
+.linkIcon {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+
+  /*
+   * Uncomment together with the mask rules above. Enabled now, with no mask
+   * applied, this would paint a solid filled square instead of an icon.
+   */
+  /* background-color: currentColor; */
+}
+
+/*
+ * `margin-left: auto` absorbs all the free space in the flex row and pushes
+ * the date to the right edge. This works whether or not the links are
+ * present, which `justify-content: space-between` would not — with three
+ * items it would spread all three instead of grouping the first two.
+ */
+.date {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.subtitle {
+  margin: 0;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+/*
+ * The rule under the subtitle is this border rather than an <hr>. An <hr> is
+ * a semantic thematic break; this line is decoration, so it belongs in CSS
+ * and stays out of the accessibility tree.
+ */
+.description {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* ===========================================================================
+ * STEP 3 onwards — your rules go below.
+ * ===========================================================================*/
