@@ -21,6 +21,17 @@ export const experience: Card[] = [
     date: '09/2025 - 04/2026',
   },
   {
+    id: "digital-onion",
+    title: "Digital Onion",
+    image: {
+      src: "",
+      alt: 'Digital Onion Image'
+    },
+    subtitle: 'Founder, Software Engineer',
+    description: "Scaled a 7 figure e-commerce business through development of software to automate acquisition and distribution and data-driven market analysis.",
+    date: "June 2020 - Present"
+  },
+  {
     id: 'chromatic-data',
     title: 'Chromatic Data',
     image: {
