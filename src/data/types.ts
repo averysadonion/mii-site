@@ -51,7 +51,6 @@ export type Channel = {
   featured?: boolean
 }
 
-
 /** One small icon link in a card's header row, e.g. a repo or store listing. */
 export type CardLink = {
   /** Accessible label, e.g. "X Tuner source on GitHub". Never just "link". */

@@ -83,7 +83,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  max-width: 30rem;
+  /*max-width: 30rem;*/
   min-height: 30rem;
   gap: var(--space-5);
   padding: var(--space-4);
@@ -94,12 +94,11 @@
   /* Anchors the STEP 3 overlay. Harmless until then. */
   position: relative;
   align-items: stretch;
-
 }
 
 .card:hover {
-    border: 3px solid var(--color-accent);
-    box-shadow: var(--shadow-channel-active);
+  border: 3px solid var(--color-accent);
+  box-shadow: var(--shadow-channel-active);
 }
 
 .media {
@@ -141,7 +140,6 @@
   overflow: hidden;
 }
 
-
 .image {
   /*
    * `contain` scales the logo to fit without cropping or distorting it, and
@@ -168,6 +166,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  min-height: 4.5rem;
 }
 
 .headerRow {

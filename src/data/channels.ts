@@ -74,6 +74,7 @@ export const channels: Channel[] = [
     title: 'LinkedIn',
     kind: 'external',
     artwork: 'linkedin',
+    href: 'https://www.linkedin.com/in/hanigherwi/',
     accent: '#0a66c2',
     surface: 'solid',
     ariaLabel: 'LinkedIn profile, opens in a new tab',

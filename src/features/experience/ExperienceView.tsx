@@ -1,5 +1,7 @@
 import { experience } from '../../data/experience'
 import { ChannelLayout } from '../../layouts/ChannelLayout'
+import { Card } from '../../components/Card/Card'
+import styles from '../../styles/scrollMenu.module.css'
 
 /**
  * Work experience timeline.
@@ -17,14 +19,14 @@ import { ChannelLayout } from '../../layouts/ChannelLayout'
 export function ExperienceView() {
   return (
     <ChannelLayout title="Experience">
-      <ul>
-        {experience.map((role) => (
-          <li key={role.id}>
-            <h3>{role.title}</h3>
-            <p>
-              {role.subtitle} · {role.date}
-            </p>
-            <p>{role.description}</p>
+      <ul className={styles.scrollMenu}>
+        {/**
+         * Cards are presented via horizontal scroll view which can be
+         * progressed using the arrow icons
+         */}
+        {experience.map((experience) => (
+          <li key={experience.id}>
+            <Card card={experience} to={`/projects/${experience.id}`} />
           </li>
         ))}
       </ul>

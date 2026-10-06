@@ -1,43 +1,47 @@
 import type { Card } from './types'
+import RBCLogo from '../assets/logos/rbc.svg'
+import KevaresImg from '../assets/logos/kevares.avif'
+import ChromaticLogo from '../assets/logos/chromaticdata_logo.jpeg'
 
 /**
  * Work experience content, as Card objects — the same shape as projects.
- *
- * PLACEHOLDER FILE. The RBC card is filled in from docs/card_template.png and
- * needs confirming. The other two only have organisation names, because
- * inventing titles, dates or accomplishments is explicitly out of bounds.
- *
- * Find everything still outstanding with:
- *   grep -rn "TODO" src/data
- */
 
 /** Newest role first. Array order is the order shown in the timeline. */
 export const experience: Card[] = [
   {
     id: 'rbc',
     title: 'RBC',
+    image: {
+      src: RBCLogo,
+      alt: 'RBC Logo',
+    },
     subtitle: 'Software Engineer Intern',
     description:
-      'Developed and maintained production SRE tooling for core banking apps and built automation workflows used by 800+ apps at the bank.',
+      'Developed and maintained production SRE tooling and automation workflows for 800+ enterprise apps at the bank.',
     date: '09/2025 - 04/2026',
-    // TODO: add the RBC logo to src/assets and reference it here.
   },
   {
     id: 'chromatic-data',
     title: 'Chromatic Data',
-    // TODO: confirm job title.
-    subtitle: 'TODO',
-    description: 'TODO: one or two sentences describing the role and its scope.',
-    // TODO: confirm real start and end dates.
-    date: 'TODO',
+    image: {
+      src: ChromaticLogo,
+      alt: 'Chromatic Data Logo',
+    },
+    subtitle: 'Software Engineer Intern',
+    description:
+      'Powered security and scalability of cloud platform for analysts to reliably generate and manage synthetic data.',
+    date: '02/2025 - 04/2025',
   },
   {
     id: 'kevares',
-    title: 'Kevares Autonomous Services',
-    // TODO: confirm job title.
-    subtitle: 'TODO',
-    description: 'TODO: one or two sentences describing the role and its scope.',
-    // TODO: confirm real start and end dates.
-    date: 'TODO',
+    title: 'Kevares',
+    image: {
+      src: KevaresImg,
+      alt: 'Kevares Sidewalk Robot',
+    },
+    subtitle: 'Machine Learning Engineer Intern',
+    description:
+      'Trained and improved object detection model for autonomous sidewalk inspection robots used by Ontario municipalities.',
+    date: '05/2023 - 08/2023',
   },
 ]

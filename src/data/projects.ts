@@ -2,6 +2,9 @@ import type { Card } from './types'
 import XTunerLogo from '../assets/logos/tuner.png'
 import GithubIcon from '../assets/logos/github-black.svg'
 import ChromeIcon from '../assets/logos/chrome.svg'
+import ResyLogo from '../assets/logos/resy.png'
+import MediumIcon from '../assets/logos/medium-icon.svg'
+import BotIcon from '../assets/logos/bot.svg'
 
 /**
  * Featured project content, as Card objects.
@@ -24,17 +27,50 @@ export const projects: Card[] = [
     title: 'X Tuner',
     image: {
       src: XTunerLogo,
-      alt: "X Tuner Logo"
+      alt: 'X Tuner Logo',
     },
     subtitle: 'TypeScript, React, Python, scikit-learn',
     description:
       'Built a Chrome extension that filters ragebait and negative X content in real time using a local inference text classifier.',
-    date: '08/2026',
+    date: '2026',
     links: [
       { label: 'Github', href: 'https://github.com/averysadonion/x-tuner', icon: GithubIcon },
-      { label: 'Chrome Store Download', href: 'https://chromewebstore.google.com/', icon: ChromeIcon}
-
+      {
+        label: 'Chrome Store Download',
+        href: 'https://chromewebstore.google.com/',
+        icon: ChromeIcon,
+      },
     ],
+  },
+  {
+    id: 'testbuddy',
+    title: 'TestBuddy',
+    image: {
+      src: BotIcon,
+      alt: 'Robot',
+    },
+    subtitle: 'Python, Streamlit, PyTest, OpenAI API, TypeScript, React',
+    description:
+      'HackWestern 11 project; automated unit testing tool utilizing AI-generated test cases, reducing manual test writing efforts and accelerating issue detection in production level code. Later refactored into a VSCode extension.',
+    date: '2025',
+  },
+  {
+    id: 'resobot',
+    title: 'ResoBot',
+    image: {
+      src: ResyLogo,
+      alt: 'Resy Logo',
+    },
+    subtitle: 'Python, Sockets, Reverse-engineered REST APIs',
+    description:
+      'Hyped Restaurant availability monitoring and booking automation built on reverse-engineered APIs. Successfully reserved 300+ tables for users.',
+    date: '2023',
+    links: [
+      { label: 'Medium Article', href: 'https://medium.com/p/2fcd3700195b', icon: MediumIcon },
+    ],
+    //problem: 'TODO: what problem or motivation drove the project.',
+    //contributions: ['TODO: what Hani specifically designed and built.'],
+    //outcomes: ['TODO: two or three concrete technical or measurable results.'],
   },
   {
     id: 'holochess',
@@ -43,26 +79,14 @@ export const projects: Card[] = [
     description:
       'Robotic chessboard using computer vision and embedded control, built at UofTHacks.',
     // TODO: confirm the date of the hackathon.
-    date: 'TODO',
+    date: '2024',
     // TODO: add a photo of the board and/or an architecture diagram.
     // TODO: add repo and Devpost URLs.
+    /**
     problem: 'TODO: what problem or motivation drove the project.',
     contributions: ['TODO: which parts Hani owned, e.g. vision, firmware, or backend.'],
     outcomes: ['TODO: two or three concrete technical or measurable results.'],
-  },
-  {
-    id: 'resydestroyer',
-    title: 'ResyDestroyer',
-    subtitle: 'Python, Sockets, Reverse-engineered REST APIs',
-    description:
-      'Restaurant availability monitoring and booking automation built on reverse-engineered APIs.',
-    // TODO: confirm when this was built.
-    date: 'TODO',
-    // TODO: add a screenshot or terminal capture if one can be shared safely.
-    // TODO: add repo URL if the repo is public.
-    problem: 'TODO: what problem or motivation drove the project.',
-    contributions: ['TODO: what Hani specifically designed and built.'],
-    outcomes: ['TODO: two or three concrete technical or measurable results.'],
+    */
   },
 ]
 

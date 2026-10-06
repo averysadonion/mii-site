@@ -36,7 +36,7 @@ export function Card({ card }: CardProps) {
     <article className={styles.card}>
       {/*
        * Render media frame
-       * 
+       *
        * The frame renders whether or not there is an image
        * Its height comes from `aspect-ratio` in the stylesheet rather than from the image
        * image is also loaded lazily
@@ -55,8 +55,8 @@ export function Card({ card }: CardProps) {
        * Title on the left, card.date right-aligned on the same line.
        * `justify-content: space-between` on a flex row is the straightforward
        * way.
-       * 
-       * 
+       *
+       *
        * card links rendered as <a> wrapping an icon; if a card has links then a divider bar
        * is also rendered b/w the title and links
        *
@@ -90,7 +90,6 @@ export function Card({ card }: CardProps) {
                     aria-label={link.label}
                   >
                     <img className={styles.linkIcon} src={link.icon} alt="" />
-
                   </a>
                 </li>
               ))}
