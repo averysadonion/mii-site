@@ -1,0 +1,89 @@
+/**
+ * Horizontal card carousel.
+ *
+ * Shared by the Projects and Experience channels. Both render the same thing —
+ * a non-wrapping row of equal-sized Cards that scrolls sideways — so the rules
+ * live here rather than being duplicated per feature.
+ *
+ * Usage:
+ *   import styles from '../../styles/scrollMenu.module.css'
+ *   <ul className={styles.scrollMenu}>
+ *     <li key={...}><Card … /></li>
+ *   </ul>
+ */
+
+.scrollMenu {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: var(--space-4);
+  margin: 0;
+  list-style: none;
+
+  /*
+   * Width of the soft edge at each end of the track.
+   *
+   * Used TWICE below — by the inline padding and by the mask — and the two
+   * must stay equal. Both read this variable, so changing it here moves them
+   * together; hard-coding either one will make the card borders clip again.
+   */
+  --fade: 2rem;
+
+  /*
+   * The inline padding is what keeps the first and last cards crisp.
+   *
+   * `mask-origin` defaults to border-box (unlike background-origin, which
+   * defaults to padding-box), so the gradient spans the whole element. Without
+   * this padding the fade zone and the first card would start at the same x,
+   * and the mask would eat the card's border. With it, the first card begins
+   * exactly where the mask reaches full opacity.
+   *
+   * Padding scrolls with the content in a scroll container, so the leading gap
+   * slides away as you scroll and cards still fade correctly under the edges.
+   *
+   * The bottom padding is unrelated — it gives the cards' box-shadows room so
+   * overflow doesn't clip them.
+   */
+  padding: 0 var(--fade) var(--space-3);
+
+  /*
+   * Soft edges instead of a blunt cut, so the row reads as continuing.
+   *
+   * In a mask, black means fully visible and transparent means hidden. So:
+   * invisible at the very edge, fully opaque --fade in, and mirrored on the
+   * right. The mask is anchored to the ELEMENT, not the content, so it stays
+   * put while the cards scroll underneath it.
+   *
+   * Preferred over a gradient overlay because it fades to real transparency —
+   * no background colour to keep in sync, and nothing sitting on top of the
+   * cards to swallow clicks.
+   *
+   * Kept narrow deliberately: the fade is always on, including at scroll
+   * position 0, and it also softens focus rings and shadows near the edges.
+   */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--fade),
+    black calc(100% - var(--fade)),
+    transparent 100%
+  );
+}
+
+/*
+ * Flex items shrink by default. `flex: 0 0 22rem` refuses that, so the row
+ * overflows — and overflow is what `overflow-x: auto` turns into a scrollbar.
+ * Without the shrink: 0 the cards would compress to fit and never scroll.
+ *
+ * `display: flex` here lets the Card fill the <li> in both dimensions: the
+ * default `align-items: stretch` handles height, and `flex: 1` below handles
+ * width. That is what makes every card the same size regardless of its text.
+ */
+.scrollMenu > li {
+  flex: 0 0 22rem;
+  display: flex;
+}
+
+.scrollMenu > li > * {
+  flex: 1;
+}
