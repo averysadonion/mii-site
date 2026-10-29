@@ -10,7 +10,7 @@ export const about: About = {
   // TODO: write the bio before deploying — this text is visible on /about.
   // One string per paragraph; two or three short paragraphs reads best.
   bio: ['Hi, I\'m Hani! \n Here\'s a bit about me:',
-    'I\'m a 4th year CS student at Western University with an affinity for data and backend systems',
+    'I\'m a 4th year CS student at Western University with an affinity for infrastructure, AI, and backend systems',
     'Previously worked as a SWE intern at RBC, where I developed and maintained production SRE tooling for core banking apps, integrating AI agents with a Spark-based data pipeline, improving our Elasticsearch observability infrastructure, and building automation workflows for monitoring and remediation across 800+ applications',
     'Additionally have a diverse range of technical and entrepreneurial experiences, ranging from scaling an ecommerce business to 1M+ in sales, to previous internships at robotics and data management startups, experiences that have strengthened my technical ownership and ability to build in fast-paced environments'],
 
