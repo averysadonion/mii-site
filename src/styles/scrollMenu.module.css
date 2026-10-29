@@ -80,7 +80,8 @@
  * width. That is what makes every card the same size regardless of its text.
  */
 .scrollMenu > li {
-  flex: 0 0 22rem;
+  /* 22rem on desktop, but never wider than 80% of a phone screen. */
+  flex: 0 0 min(22rem, 80vw);
   display: flex;
 }
 

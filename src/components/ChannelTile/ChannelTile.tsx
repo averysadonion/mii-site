@@ -145,7 +145,7 @@ function UnavailableTile({ channel }: ChannelTileProps) {
   return (
     <div className={styles.tile} data-kind="unavailable">
       <span className={styles.title}>{channel.title}</span>
-      <span className={styles.unavailableNote}>Link coming soon</span>
+      <span className={styles.unavailableNote}>Coming soon</span>
     </div>
   )
 }

@@ -8,6 +8,6 @@
 export const identity = {
   name: 'Hani Algherwi',
   tagline: 'CS Student · SWE / SRE · Builder',
-  // TODO: confirm contact email before the Contact channel goes live.
-  email: 'TODO',
+  /** The dock's Contact button opens this as a mailto: link. */
+  email: 'hani.algherwi@gmail.com',
 }

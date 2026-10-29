@@ -1,0 +1,53 @@
+/* Bio and avatar side by side on wider screens. */
+.about {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* flex: 1 lets the bio take whatever width the avatar leaves. */
+.bio {
+  flex: 1;
+  line-height: 1.6;
+}
+
+.bio p {
+  margin: 0 0 var(--space-4);
+}
+
+.bio p:last-child {
+  margin-bottom: 0;
+}
+
+.avatar {
+  /* Never shrink below its set width, and never wider than 40% of the row. */
+  flex: 0 0 auto;
+  width: min(18rem, 40%);
+  height: auto;
+  border-radius: var(--radius-detail);
+}
+
+/* Stack on phones: bio first, avatar centred underneath. */
+@media (max-width: 699px) {
+  .about {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-5);
+  }
+
+  .avatar {
+    width: min(14rem, 70%);
+    align-self: center;
+  }
+}
+
+/*
+ * An endlessly looping animation is exactly what this OS setting exists to
+ * stop, and CSS has no way to pause a <video> — so hide it. The bio carries
+ * all of the page's actual content.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .avatar {
+    display: none;
+  }
+}

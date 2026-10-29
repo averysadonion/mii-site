@@ -52,6 +52,37 @@ export type Channel = {
 }
 
 /** One small icon link in a card's header row, e.g. a repo or store listing. */
+/** Content for the About channel, rendered by AboutView. */
+export type About = {
+  /** Bio text, one string per paragraph. */
+  bio: string[]
+  /**
+   * Imported URL of the looping Mii-style avatar clip shown beside the bio.
+   * Optional: the About channel renders the bio alone until this is set.
+   */
+  avatarVideo?: string
+}
+
+/**
+ * One photo in the Media channel, rendered by PhotoCard.
+ *
+ * `alt` and `caption` are both required because they do different jobs:
+ *   - `alt` describes what the image SHOWS, for someone who can't see it
+ *   - `caption` is the visible line underneath, giving context
+ *
+ * A caption like "UofTHacks 2025" says nothing about what is in the picture,
+ * so it can't stand in for alt. Screen readers announce both, so avoid making
+ * them say the same thing.
+ */
+export type Photo = {
+  /** Stable identifier, used as the React list key. */
+  id: string
+  /** Imported asset URL — import from src/assets/photos, don't use public/. */
+  src: string
+  alt: string
+  caption: string
+}
+
 export type CardLink = {
   /** Accessible label, e.g. "X Tuner source on GitHub". Never just "link". */
   label: string

@@ -42,3 +42,24 @@
 .cell > * {
   flex: 1;
 }
+
+/*
+ * Responsive columns. Desktop-first: the rule above is the 4-column default
+ * (>= 1024px), and these override it on smaller screens. 12 tiles divide
+ * evenly into 4, 3 and 2 columns, so every layout has full rows.
+ */
+
+/* Tablet: 700–1023px. */
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Phone: below 700px. */
+@media (max-width: 699px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: var(--space-3);
+  }
+}

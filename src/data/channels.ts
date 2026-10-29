@@ -7,11 +7,17 @@ import type { Channel } from './types'
  * bottom-right one. Reordering the grid means reordering this array — no
  * layout code changes.
  *
- * Layout follows Wii_Mockup.png (4 columns x 3 rows):
+ *   identity  | about     | projects     | experience
+ *   resume    | github    | linkedin     | media (greyed)
+ *   interests | coming    | coming       | coming
+ *   (greyed)  | soon      | soon         | soon
  *
- *   identity | about    | projects      | experience
- *   resume   | github   | linkedin      | media
- *   interests| onion    | contact       | coming soon
+ * Keep this at 12 entries so the desktop 4 x 3 grid stays complete. Empty
+ * slots are `placeholder` cells, which is also what the real Wii menu shows.
+ *
+ * GREYING OUT A TILE: remove its `path` (or `href`). ChannelTile renders any
+ * channel without a destination as a dashed, non-interactive "Coming soon"
+ * cell. Put the path back to re-enable it — its route still exists.
  */
 export const channels: Channel[] = [
   // Row 1
@@ -53,8 +59,17 @@ export const channels: Channel[] = [
     id: 'resume',
     title: 'Resume',
     kind: 'download',
-    // TODO: add the real resume file at public/resume.pdf before launch.
-    href: '/resume.pdf',
+    /*
+     * The PDF lives in Vercel Blob storage, not in this repo. Its public URL
+     * comes from the VITE_RESUME_URL environment variable — set it in
+     * .env.local for local development and in the Vercel project settings for
+     * production. Vite bakes it in at BUILD time, so changing it on Vercel
+     * needs a redeploy.
+     *
+     * If the variable is unset, href is undefined and the tile greys itself
+     * out rather than becoming a broken link.
+     */
+    href: import.meta.env.VITE_RESUME_URL,
     artwork: 'resume',
     ariaLabel: 'Resume, opens the PDF in a new tab',
   },
@@ -70,7 +85,6 @@ export const channels: Channel[] = [
   },
   {
     id: 'linkedin',
-    // TODO: add LinkedIn profile URL. Intentionally omitted rather than guessed.
     title: 'LinkedIn',
     kind: 'external',
     artwork: 'linkedin',
@@ -80,42 +94,40 @@ export const channels: Channel[] = [
     ariaLabel: 'LinkedIn profile, opens in a new tab',
   },
   {
+    // Greyed out for the MVP: no `path` until media.ts has photos.
     id: 'media',
     title: 'Media / Photos',
     kind: 'internal',
-    path: '/media',
     artwork: 'media',
     ariaLabel: 'Media and photos channel',
   },
 
   // Row 3
   {
+    // Greyed out for the MVP: no `path` until InterestsView has real content.
     id: 'interests',
     title: 'Interests',
     kind: 'internal',
-    path: '/interests',
     artwork: 'interests',
     accent: 'var(--icon-slate)',
     ariaLabel: 'Interests channel',
   },
   {
-    id: 'digital-onion',
-    title: 'Digital Onion',
-    kind: 'internal',
-    path: '/digital-onion',
-    artwork: 'digital-onion',
-    ariaLabel: 'Digital Onion entrepreneurship case study channel',
+    id: 'coming-soon-1',
+    title: 'More coming soon',
+    kind: 'placeholder',
+    artwork: 'coming-soon',
+    ariaLabel: 'Empty channel slot, more coming soon',
   },
   {
-    id: 'contact',
-    title: 'Contact',
-    kind: 'internal',
-    path: '/contact',
-    artwork: 'contact',
-    ariaLabel: 'Contact channel',
+    id: 'coming-soon-2',
+    title: 'More coming soon',
+    kind: 'placeholder',
+    artwork: 'coming-soon',
+    ariaLabel: 'Empty channel slot, more coming soon',
   },
   {
-    id: 'coming-soon',
+    id: 'coming-soon-3',
     title: 'More coming soon',
     kind: 'placeholder',
     artwork: 'coming-soon',

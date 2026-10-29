@@ -90,30 +90,6 @@ export const projects: Card[] = [
   },
 ]
 
-/**
- * Digital Onion is shaped like a project but lives at its own top-level route
- * (/digital-onion) rather than under /projects/:id, so it is kept out of the
- * array above and exported separately.
- */
-export const digitalOnion: Card = {
-  id: 'digital-onion',
-  title: 'Digital Onion',
-  // TODO: confirm the stack used to build and run the business systems.
-  subtitle: 'TODO',
-  description:
-    'Entrepreneurship case study covering e-commerce scale, automation, and pricing analysis.',
-  // TODO: confirm the years the business ran.
-  date: 'TODO',
-  // TODO: add dashboard screenshots or charts if they can be shared.
-  problem: 'TODO: what the business was and what problem it solved.',
-  contributions: [
-    'TODO: acquisition and distribution automation.',
-    'TODO: pricing analysis approach.',
-    'TODO: AI-assisted transaction reconciliation.',
-  ],
-  outcomes: ['TODO: measurable business outcomes, e.g. volume, revenue, or hours saved.'],
-}
-
 /** Look up one project by its id. Returns undefined if there is no match. */
 export function findProjectById(id: string): Card | undefined {
   return projects.find((project) => project.id === id)

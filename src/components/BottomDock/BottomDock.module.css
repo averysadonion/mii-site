@@ -117,3 +117,43 @@
   font-size: 1.5rem;
   color: var(--color-text-muted);
 }
+
+/*
+ * Phone: the curve needs roughly 700px of width to read as a curve rather than
+ * a wobble, so below that the dock becomes a flat bar with a straight cyan
+ * edge, smaller controls and a smaller clock — enough to fit a 320px screen.
+ */
+@media (max-width: 699px) {
+  .curve {
+    display: none;
+  }
+
+  .dock {
+    min-height: 5.5rem;
+    padding: 0 var(--space-3);
+    border-top: 3px solid var(--color-accent);
+    background-color: var(--color-surface);
+  }
+
+  .control {
+    width: 3.75rem;
+    height: 3.75rem;
+    font-size: 0.7rem;
+  }
+
+  /* No dip to straddle any more, so stack time and date in the centre. */
+  .clock {
+    align-self: center;
+  }
+
+  .time {
+    flex: none;
+    font-size: 1.6rem;
+    padding-bottom: 0.15rem;
+  }
+
+  .date {
+    padding-top: 0;
+    font-size: 0.95rem;
+  }
+}

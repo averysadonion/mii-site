@@ -1,0 +1,99 @@
+/**
+ * PhotoCard styles.
+ *
+ * The surface mirrors .card in Card.module.css — same tokens for border,
+ * radius, background and shadow — so a photo card and a project card look like
+ * siblings. Where they differ is deliberate and noted inline.
+ */
+
+.photoCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  /* <figure> ships with browser-default margins; Card's <article> doesn't. */
+  margin: 0;
+
+  /* Tighter than Card's --space-4, so the photo gets more of the card. */
+  padding: var(--space-3);
+
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-detail);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-channel);
+
+  transition-property: box-shadow;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+/*
+ * Same visual as Card's hover — a heavier accent edge plus the stronger
+ * shadow — but drawn with an INSET box-shadow rather than by changing the
+ * border width.
+ *
+ * Changing border from 1px to 3px (as .card:hover does) grows the element by
+ * 4px and nudges everything inside it on every hover. An inset shadow paints
+ * inside the existing border, so the 1px border + 2px ring reads as a 3px
+ * edge with zero layout shift. It also transitions smoothly, which border
+ * width does not.
+ */
+.photoCard:hover {
+  box-shadow:
+    inset 0 0 0 2px var(--color-accent),
+    var(--shadow-channel-active);
+}
+
+/*
+ * The photo frame — the "majority of the component".
+ *
+ * aspect-ratio 4:5 (portrait) sets its natural height from the card's width,
+ * reserving the space before the image loads.
+ *
+ * flex: 1 lets it grow beyond that when needed. Inside the scrollMenu every
+ * card is stretched to the tallest one's height, so if one caption wraps to
+ * two lines the OTHER cards' frames absorb the extra height — photos stay
+ * top-aligned and captions stay bottom-aligned across the whole row, rather
+ * than leaving a gap under the shorter captions.
+ */
+.frame {
+  flex: 1;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+
+  /* Matches Card's .media frame. */
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-channel);
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-background-top),
+    var(--color-background)
+  );
+}
+
+/*
+ * `cover`, not `contain` — the opposite choice from Card's .image.
+ *
+ * A logo must never be cropped, so Card uses contain and accepts empty space
+ * around it. A photo should fill its frame edge to edge, so this crops to fit
+ * instead. If a crop cuts off something important, add `object-position`
+ * (e.g. `object-position: top`) rather than switching to contain.
+ *
+ * display: block removes the few pixels of baseline gap an inline <img>
+ * leaves underneath itself.
+ */
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Echoes Card's muted subtitle, centred under the photo. */
+.caption {
+  margin: 0;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}

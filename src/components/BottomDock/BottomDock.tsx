@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { identity } from '../../data/identity'
 import { useClock } from '../../hooks/useClock'
 import styles from './BottomDock.module.css'
 
@@ -75,9 +76,18 @@ export function BottomDock() {
         <span className={styles.date}>{today}</span>
       </time>
 
-      <Link to="/contact" className={styles.control}>
+      {/*
+       * A plain <a>, not React Router's <Link>: mailto: opens the visitor's
+       * email app rather than a page in this site, so there is nothing for the
+       * router to navigate to.
+       */}
+      <a
+        href={`mailto:${identity.email}`}
+        className={styles.control}
+        aria-label={`Email ${identity.name}`}
+      >
         Contact
-      </Link>
+      </a>
     </footer>
   )
 }

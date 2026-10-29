@@ -80,3 +80,15 @@
   font-size: 0.8rem;
   color: var(--color-text-muted);
 }
+
+/*
+ * Phone: two columns make each tile roughly half the screen wide, so the
+ * desktop 1.85:1 shape leaves only ~75px of height on a 320px screen — not
+ * enough for a title and an icon. A squarer tile keeps both readable.
+ */
+@media (max-width: 699px) {
+  .tile {
+    aspect-ratio: 1.3;
+    padding: 0.7rem;
+  }
+}
