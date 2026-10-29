@@ -2,6 +2,7 @@ import type { Card } from './types'
 import RBCLogo from '../assets/logos/rbc.svg'
 import KevaresImg from '../assets/logos/kevares.avif'
 import ChromaticLogo from '../assets/logos/chromaticdata_logo.jpeg'
+import OnionImg from '../assets/logos/onion.png'
 
 /**
  * Work experience content, as Card objects — the same shape as projects.
@@ -21,15 +22,16 @@ export const experience: Card[] = [
     date: '09/2025 - 04/2026',
   },
   {
-    id: "digital-onion",
-    title: "Digital Onion",
+    id: 'digital-onion',
+    title: 'Digital Onion',
     image: {
-      src: "",
-      alt: 'Digital Onion Image'
+      src: OnionImg,
+      alt: 'Digital Onion Image',
     },
     subtitle: 'Founder, Software Engineer',
-    description: "Scaled a 7 figure e-commerce business through development of software to automate acquisition and distribution and data-driven market analysis.",
-    date: "June 2020 - Present"
+    description:
+      'Scaled a 7 figure e-commerce business through development of software to automate acquisition and distribution and data-driven market analysis.',
+    date: 'June 2020 - Present',
   },
   {
     id: 'chromatic-data',
