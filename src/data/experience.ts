@@ -31,7 +31,7 @@ export const experience: Card[] = [
     subtitle: 'Founder, Software Engineer',
     description:
       'Scaled a 7 figure e-commerce business through development of software to automate acquisition and distribution and data-driven market analysis.',
-    date: 'June 2020 - Present',
+    date: '06/2020 - Present',
   },
   {
     id: 'chromatic-data',

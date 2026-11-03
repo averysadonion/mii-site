@@ -29,6 +29,14 @@ body {
   color: var(--color-text);
   background-color: var(--color-background);
   -webkit-font-smoothing: antialiased;
+  cursor: url('../assets/textures/cursor.png'), auto;
+}
+
+a[href],
+button,
+summary,
+[role='button'] {
+  cursor: inherit;
 }
 
 /* Only applies to the catch-all 404 route, which sits outside MenuLayout. */
