@@ -1,53 +1,76 @@
-/* Bio and avatar side by side on wider screens. */
+/*
+ * Bio and avatar side by side on wider screens.
+ *
+ * The default `align-items: stretch` makes both cards the same height: the
+ * PhotoCard's frame is `flex: 1`, so it grows to match a taller bio.
+ */
 .about {
   display: flex;
-  align-items: center;
   gap: var(--space-6);
 }
 
-/* flex: 1 lets the bio take whatever width the avatar leaves. */
-.bio {
+/*
+ * Mirrors the surface of .card and .photoCard (border, radius, background,
+ * shadow, hover), so the bio reads as a card next to the PhotoCard.
+ * flex: 1 lets it take whatever width the avatar leaves.
+ */
+.bioCard {
   flex: 1;
+  padding: var(--space-5);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-detail);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-channel);
   line-height: 1.6;
+
+  transition-property: box-shadow;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
 }
 
-.bio p {
+/* Same no-layout-shift hover as PhotoCard; see the note in its stylesheet. */
+.bioCard:hover {
+  box-shadow:
+    inset 0 0 0 2px var(--color-accent),
+    var(--shadow-channel-active);
+}
+
+.bioCard p {
   margin: 0 0 var(--space-4);
 }
 
-.bio p:last-child {
+.bioCard p:last-child {
   margin-bottom: 0;
 }
 
+/*
+ * Sizes the PhotoCard: never shrinks below its width, never wider than 40% of
+ * the row. `display: flex` lets the card fill this wrapper's stretched height,
+ * the same trick scrollMenu uses on its <li>.
+ */
 .avatar {
-  /* Never shrink below its set width, and never wider than 40% of the row. */
-  flex: 0 0 auto;
-  width: min(18rem, 40%);
-  height: auto;
-  border-radius: var(--radius-detail);
+  flex: 0 0 min(18rem, 40%);
+  display: flex;
+}
+
+.avatar > * {
+  flex: 1;
 }
 
 /* Stack on phones: bio first, avatar centred underneath. */
 @media (max-width: 699px) {
   .about {
     flex-direction: column;
-    align-items: stretch;
     gap: var(--space-5);
   }
 
-  .avatar {
-    width: min(14rem, 70%);
-    align-self: center;
+  .bioCard {
+    padding: var(--space-4);
   }
-}
 
-/*
- * An endlessly looping animation is exactly what this OS setting exists to
- * stop, and CSS has no way to pause a <video> — so hide it. The bio carries
- * all of the page's actual content.
- */
-@media (prefers-reduced-motion: reduce) {
   .avatar {
-    display: none;
+    flex-basis: auto;
+    width: min(16rem, 80%);
+    align-self: center;
   }
 }

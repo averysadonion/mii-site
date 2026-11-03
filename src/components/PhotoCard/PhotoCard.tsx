@@ -43,7 +43,8 @@ export function PhotoCard({ photo }: PhotoCardProps) {
           decoding="async"
         />
       </div>
-      <figcaption className={styles.caption}>{photo.caption}</figcaption>
+      {/* Skipped when there's no caption, so the card doesn't keep an empty gap. */}
+      {photo.caption ? <figcaption className={styles.caption}>{photo.caption}</figcaption> : null}
     </figure>
   )
 }

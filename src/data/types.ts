@@ -57,18 +57,18 @@ export type About = {
   /** Bio text, one string per paragraph. */
   bio: string[]
   /**
-   * Imported URL of the looping Mii-style avatar clip shown beside the bio.
+   * Mii-style avatar shown beside the bio, rendered as a PhotoCard.
    * Optional: the About channel renders the bio alone until this is set.
    */
-  avatarVideo?: string
+  avatar?: Photo
 }
 
 /**
  * One photo in the Media channel, rendered by PhotoCard.
  *
- * `alt` and `caption` are both required because they do different jobs:
- *   - `alt` describes what the image SHOWS, for someone who can't see it
- *   - `caption` is the visible line underneath, giving context
+ * `alt` and `caption` do different jobs:
+ *   - `alt` (required) describes what the image SHOWS, for someone who can't see it
+ *   - `caption` (optional) is the visible line underneath, giving context
  *
  * A caption like "UofTHacks 2025" says nothing about what is in the picture,
  * so it can't stand in for alt. Screen readers announce both, so avoid making
@@ -80,7 +80,7 @@ export type Photo = {
   /** Imported asset URL — import from src/assets/photos, don't use public/. */
   src: string
   alt: string
-  caption: string
+  caption?: string
 }
 
 export type CardLink = {
