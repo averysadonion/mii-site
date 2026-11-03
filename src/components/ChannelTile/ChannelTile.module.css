@@ -27,6 +27,14 @@
   color: var(--tile-accent);
   text-decoration: none;
   box-shadow: var(--shadow-channel);
+  /*
+   * Clips thumbnails at the tile's rounded edge, so they can paint anywhere
+   * inside the tile (behind the title included) without spilling out.
+   * overflow never clips an element's own outline or box-shadow, so the
+   * hover ring and glow are unaffected.
+   */
+  position: relative;
+  overflow: hidden;
   /* property duration timing delay behaviour*/
   transition-property: transform, box-shadow, border-color;
   transition-duration: var(--motion-fast);
@@ -42,6 +50,30 @@
   box-shadow: var(--shadow-channel-active);
 }
 
+/*
+ * Solid tiles (GitHub, LinkedIn): the accent fills the tile, and the title and
+ * any currentColor artwork flip to white.
+ */
+.tile[data-surface='solid'] {
+  background-color: var(--tile-accent);
+  border-color: var(--tile-accent);
+  color: var(--color-on-solid);
+}
+
+/*
+ * Tinted tiles: white at the top-left fading into a pale wash of the tile's
+ * own accent. color-mix blends 22% accent into the surface colour, so any
+ * accent gives a matching tint with no extra tokens. Sits over the white
+ * background-color, which still shows through the gradient's light end.
+ */
+.tile[data-surface='tint'] {
+  background-image: linear-gradient(
+    160deg,
+    var(--color-surface) 0%,
+    color-mix(in srgb, var(--tile-accent) 22%, var(--color-surface)) 100%
+  );
+}
+
 .tile[data-kind='placeholder'],
 .tile[data-kind='unavailable'] {
   background-color: var(--color-background);
@@ -50,12 +82,24 @@
 }
 
 .title {
+  /* Keeps the title above thumbnail pieces that drift up behind it. */
+  position: relative;
+  z-index: 1;
   font-weight: 700;
   font-size: 1rem;
 }
 
+/*
+ * The thumbnail slot: takes all the height left under the title.
+ *
+ * min-height: 0 overrides the flex default of `auto`, which would otherwise let
+ * a tall thumbnail grow the slot past the tile's aspect-ratio instead of being
+ * clipped by the thumbnail frame.
+ */
 .artwork {
   flex: 1;
+  min-height: 0;
+  display: flex;
 }
 
 .placeholderMark {

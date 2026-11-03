@@ -79,7 +79,8 @@ export const channels: Channel[] = [
     kind: 'external',
     artwork: 'github',
     href: 'https://github.com/averysadonion',
-    accent: '#24292f',
+    // The mark's own fill in assets/logos/github-black.svg.
+    accent: '#1b1f23',
     surface: 'solid',
     ariaLabel: 'GitHub profile, opens in a new tab',
   },
@@ -89,7 +90,8 @@ export const channels: Channel[] = [
     kind: 'external',
     artwork: 'linkedin',
     href: 'https://www.linkedin.com/in/hanigherwi/',
-    accent: '#0a66c2',
+    // The square's fill in assets/logos/linkedin.svg.
+    accent: '#007ebb',
     surface: 'solid',
     ariaLabel: 'LinkedIn profile, opens in a new tab',
   },
@@ -100,6 +102,7 @@ export const channels: Channel[] = [
     kind: 'internal',
     path: '/media',
     artwork: 'media',
+    surface: 'tint',
     ariaLabel: 'Media and photos channel',
   },
 

@@ -1,0 +1,100 @@
+/*
+ * Fills the ChannelThumbnail frame, and is a size container so the logo can be
+ * sized in cqh (1cqh = 1% of this box's height) and scale with the tile.
+ */
+.thumb {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+/*
+ * The logo is a stencil, not an image: the SVG is used as a mask and
+ * `background-color: currentColor` is what shows through it. That's how a
+ * near-black GitHub mark comes out white — its own fill is discarded and only
+ * its shape is kept.
+ *
+ * `mask-image` itself is set inline by BrandThumb.tsx, because the URLs come
+ * from Vite imports.
+ */
+.logo {
+  /* Centred in the frame: top/left put its corner at the middle, translate pulls it back by half its own size. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  height: 80cqh;
+  aspect-ratio: 1;
+
+  background-color: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  /*
+   * With two mask layers (LinkedIn), the first is the logo and the second the
+   * cutout: `subtract` keeps the logo only where the cutout ISN'T. With one
+   * layer (GitHub) there's nothing to subtract and this does nothing.
+   */
+  mask-composite: subtract;
+
+  transition: scale var(--motion-standard) var(--ease-out);
+}
+
+/* A small lift on hover or keyboard focus. The tile itself is the <a>. */
+:is(a:hover, a:focus-visible) .logo {
+  scale: 1.06;
+}
+
+/*
+ * The rising squares. This layer spans the frame's full width and is taller
+ * than the frame, anchored to its bottom, so the squares travel up past the
+ * title to the top of the tile. It comes before .logo in the DOM, so squares
+ * passing behind the logo stay behind it.
+ *
+ * The TILE clips them at its rounded edge (overflow: hidden in
+ * ChannelTile.module.css); the frame deliberately doesn't.
+ */
+.squares {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 180%;
+  container-type: size;
+}
+
+.square {
+  position: absolute;
+  left: var(--x);
+  bottom: 0;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background-color: currentColor;
+
+  /* Invisible at rest — also what reduced-motion visitors get. */
+  opacity: 0;
+  /* Duration and delay are set per square, inline. */
+  animation: rise linear infinite;
+}
+
+/*
+ * Fade in near the bottom, drift up the full height of the layer, fade out
+ * before the top. --peak varies per square so they don't all look identical.
+ */
+@keyframes rise {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--peak);
+  }
+  70% {
+    opacity: var(--peak);
+  }
+  100% {
+    translate: 0 -100cqh;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,91 @@
+/*
+ * Fills the ChannelThumbnail frame.
+ *
+ * `container-type: size` makes this box a size container, so the children can
+ * be sized in `cqh` — 1cqh is 1% of THIS box's height. The polaroids then
+ * scale with the tile at every breakpoint, padding included, which plain %
+ * can't do: percentage padding is measured against the parent's WIDTH.
+ */
+.thumb {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.polaroid {
+  /* Both centred in the frame; .back and .front then offset from there. */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  /* Tall enough to read, short enough that the tilt doesn't clip the corners. */
+  height: 78cqh;
+  aspect-ratio: 0.86;
+
+  /* The thick bottom edge is what makes it read as a polaroid. */
+  padding: 5cqh 5cqh 14cqh;
+  border-radius: 2px;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-channel);
+
+  /*
+   * Positioned with the individual `translate` and `rotate` properties rather
+   * than one `transform`. That lets the idle sway animate `rotate` while the
+   * hover fan-out transitions `translate`, without either overwriting the
+   * other — with a single `transform`, the running animation would win and
+   * the hover would do nothing.
+   */
+  transition: translate var(--motion-standard) var(--ease-out);
+  animation: sway 6s ease-in-out infinite alternate;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Each card's resting pose. `--tilt` is the rotation the sway animation
+ * oscillates around, so one @keyframes serves both cards.
+ *
+ * translate's % is relative to the card itself, so -50% -50% centres it on
+ * the top/left point above; the cqh term is the offset from centre.
+ */
+.back {
+  --tilt: 7deg;
+  translate: calc(-50% + 14cqh) calc(-50% - 2cqh);
+  rotate: var(--tilt);
+}
+
+.front {
+  --tilt: -6deg;
+  translate: calc(-50% - 14cqh) calc(-50% + 3cqh);
+  rotate: var(--tilt);
+  /* Out of step with the back card, so the pair never moves in unison. */
+  animation-delay: -3s;
+}
+
+/*
+ * Fan apart while the tile is hovered or keyboard-focused. The tile itself is
+ * the <a>, so it is the hovered ancestor. Element selectors like `a` aren't
+ * renamed by CSS Modules, so this works from inside this file.
+ */
+:is(a:hover, a:focus-visible) .back {
+  translate: calc(-50% + 24cqh) calc(-50% - 4cqh);
+}
+
+:is(a:hover, a:focus-visible) .front {
+  translate: calc(-50% - 24cqh) calc(-50% + 4cqh);
+}
+
+/* A small rock either side of each card's own tilt. */
+@keyframes sway {
+  from {
+    rotate: calc(var(--tilt) - 1.5deg);
+  }
+  to {
+    rotate: calc(var(--tilt) + 1.5deg);
+  }
+}

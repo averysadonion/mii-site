@@ -2,20 +2,26 @@ import { Link } from 'react-router'
 import type { Channel } from '../../data/types'
 import { IdentityHeader } from '../IdentityHeader/IdentityHeader'
 import styles from './ChannelTile.module.css'
-import { getIcon } from '../ChannelArtwork/ChannelArtwork'
+import { ChannelThumbnail } from '../ChannelThumbnail/ChannelThumbnail'
 import type { CSSProperties } from 'react'
 
 type ChannelTileProps = {
   channel: Channel
 }
 
-/** The visible face of a tile: heading plus artwork slot. */
+/**
+ * The visible face of a tile: heading plus artwork slot.
+ *
+ * The slot holds the channel's animated thumbnail, or its Lucide icon until
+ * that channel has one — ChannelThumbnail decides which.
+ */
 function TileFace({ channel }: ChannelTileProps) {
   return (
     <>
       <span className={styles.title}>{channel.title}</span>
-      {getIcon(channel.artwork)}
-      <span className={styles.artwork} aria-hidden="true" />
+      <span className={styles.artwork}>
+        <ChannelThumbnail artwork={channel.artwork} />
+      </span>
     </>
   )
 }

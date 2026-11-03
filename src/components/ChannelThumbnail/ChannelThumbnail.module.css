@@ -1,0 +1,42 @@
+/**
+ * The frame every thumbnail renders into.
+ *
+ * Deliberately has no background or border of its own: each thumbnail paints
+ * its own scene, and the Lucide fallback keeps its legacy look (icon at the
+ * top-left, under the title).
+ */
+.frame {
+  /* Fills the tile's .artwork slot, which owns the sizing. */
+  flex: 1;
+  display: block;
+
+  /*
+   * Anchors thumbnails that layer absolutely positioned pieces (stacked
+   * polaroids, rising squares).
+   *
+   * No overflow clipping here on purpose: a thumbnail may paint beyond the
+   * frame — the brand tiles' squares rise behind the title to the top of the
+   * tile. The TILE clips everything at its own rounded edge instead.
+   */
+  position: relative;
+}
+
+/*
+ * The motion tokens don't reach keyframe animations: their durations are set
+ * per animation, so tokens.css zeroing --motion-* has no effect on them. Stop
+ * them explicitly. Each thumbnail then rests on its first frame.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .frame * {
+    animation: none;
+  }
+}
+
+/*
+ * No point animating a grid hidden behind an open channel. MenuLayout sets
+ * this attribute when a channel is open (Phase 6a in docs/remaining-plan.md);
+ * until then the rule simply never matches.
+ */
+[data-channel-open] .frame * {
+  animation-play-state: paused;
+}

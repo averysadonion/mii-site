@@ -43,8 +43,9 @@ export type Channel = {
    * How `accent` is applied.
    * - `light` (default) white tile, accent-coloured icon
    * - `solid`           accent fills the tile and content flips to white
+   * - `tint`            white fading into a pale wash of the accent
    */
-  surface?: 'light' | 'solid'
+  surface?: 'light' | 'solid' | 'tint'
   /** Screen-reader label, always present even when the artwork has text. */
   ariaLabel: string
   /** Marks a tile for extra visual emphasis on the grid. */
