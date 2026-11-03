@@ -98,6 +98,7 @@ export const channels: Channel[] = [
     id: 'media',
     title: 'Media / Photos',
     kind: 'internal',
+    path: '/media',
     artwork: 'media',
     ariaLabel: 'Media and photos channel',
   },

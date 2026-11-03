@@ -3,15 +3,6 @@ import type { Photo } from './types'
 /**
  * Photos shown in the Media channel, in display order.
  *
- * Put image files in src/assets/photos/ and IMPORT them, the same way the
- * project logos are imported in projects.ts. Vite fingerprints imported assets
- * for cache-busting, and a typo'd path becomes a build error instead of a
- * broken image in production.
- *
- * Prefer WebP or AVIF, resized to roughly 2x the displayed card width
- * (~700px wide). A full-resolution phone photo is several MB and will tank
- * the Lighthouse performance score.
- *
  * TODO: add photos. Until this array has entries, MediaView shows an empty
  * state instead of the carousel.
  *
@@ -26,4 +17,17 @@ import type { Photo } from './types'
  *     caption: 'The visible line underneath — event, place, or date',
  *   },
  */
-export const photos: Photo[] = []
+
+// Import all photos from assets/media
+const photos: Photo[] = []
+const photosImport: Record<string, string> = import.meta.glob('../assets/photos/*.*', { eager: true, import: 'default'})
+for (const path in photosImport) {
+  photos.push({
+    id: path.split('/').pop()?.split('.')[0] || path,
+    src: photosImport[path],
+    alt: '',
+    caption: '',
+  })
+}
+
+export { photos }
