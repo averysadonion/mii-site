@@ -28,21 +28,9 @@
   text-decoration: none;
   box-shadow: var(--shadow-channel);
   /* property duration timing delay behaviour*/
-  transition:
-    transform,
-    box-shadow,
-    border-color var(--motion-fast) var(--ease-out);
-  /*
-   * GUIDE: `opacity` fades the WHOLE tile — border, title and icon together —
-   * so it also lowers text contrast, which the Day 5 accessibility pass checks.
-   * If the goal is a softer surface rather than faded text, set alpha on the
-   * background colour only, e.g. `background-color: rgb(255 255 255 / 80%)`,
-   * and leave opacity at 1.
-   *
-   * Opacity also creates a new stacking context, which can interfere with the
-   * hover `transform` and `box-shadow` you add in step 3.
-   */
-  opacity: 80%;
+  transition-property: transform, box-shadow, border-color;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
 }
 
 /* TODO: make only the highlighted border translate instead of the whole tile */
