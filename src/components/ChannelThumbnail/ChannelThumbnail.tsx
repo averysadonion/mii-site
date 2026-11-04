@@ -3,6 +3,7 @@ import { getIcon } from '../ChannelArtwork/ChannelArtwork'
 import styles from './ChannelThumbnail.module.css'
 import { GitHubThumb, LinkedInThumb } from './thumbnails/BrandThumb'
 import { MediaThumb } from './thumbnails/MediaThumb'
+import { ProjectsThumb } from './thumbnails/ProjectsThumb'
 
 /**
  * ChannelThumbnail — the animated banner inside a channel tile.
@@ -38,6 +39,7 @@ import { MediaThumb } from './thumbnails/MediaThumb'
  *      reduced-motion visitors see.
  */
 const THUMBNAILS: Record<string, ComponentType> = {
+  projects: ProjectsThumb,
   media: MediaThumb,
   github: GitHubThumb,
   linkedin: LinkedInThumb,

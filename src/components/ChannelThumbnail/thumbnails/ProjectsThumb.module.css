@@ -1,0 +1,254 @@
+/*
+ * Fills the ChannelThumbnail frame, and is the size container every cqh below
+ * measures against (1cqh = 1% of this box's height), so the whole banner
+ * scales with the tile.
+ */
+.thumb {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+/* ===========================================================================
+ * Layer 1 — scrolling code
+ * ===========================================================================*/
+
+/*
+ * Much bigger than the frame: it reaches up behind the title and out past the
+ * sides, so after the perspective tilt shrinks it there are still no empty
+ * corners. The TILE clips it at its rounded edge.
+ *
+ * The tilt does what the reference's pre-drawn PNG did: rotateY(-22deg) brings
+ * the right side closer (bigger), rotateX(-12deg) pushes the bottom away
+ * (smaller), so the code recedes toward the bottom-left.
+ */
+.code {
+  position: absolute;
+  inset: -70cqh -25% -30cqh;
+  display: flex;
+  /*
+   * flex-start, not the default stretch: each column must be exactly as tall
+   * as its two copies of code, because its -50% scroll is measured against
+   * its OWN height. Stretched to this box's height, -50% would be the wrong
+   * distance and the loop would visibly jump.
+   */
+  align-items: flex-start;
+  gap: 10cqh;
+  padding-left: 8cqh;
+  transform: perspective(120cqh) rotateX(12deg) rotateY(-22deg);
+  overflow: hidden;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  /* Up by exactly one of the two copies; see ProjectsThumb.tsx. */
+  animation: scroll-code 24s linear infinite;
+}
+
+/* Out of step, so the panes don't scroll as one block. */
+.column:nth-child(2) {
+  animation-duration: 30s;
+}
+
+@keyframes scroll-code {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -50%;
+  }
+}
+
+.line {
+  display: flex;
+  gap: 2.5cqh;
+  /* Fixed height, so blank lines (no tokens) still take up a row. */
+  height: 7cqh;
+  flex: none;
+  align-items: center;
+}
+
+.token {
+  height: 3.5cqh;
+  flex: none;
+  border-radius: 2cqh;
+}
+
+.blue {
+  background-color: var(--code-blue);
+}
+.green {
+  background-color: var(--code-green);
+}
+.purple {
+  background-color: var(--code-purple);
+}
+.orange {
+  background-color: var(--code-orange);
+}
+
+/* ===========================================================================
+ * Layer 2 — white wash
+ * ===========================================================================*/
+
+/*
+ * Same idea as the reference's `.gradient`: solid tile colour at both ends of
+ * a -70deg line, clear in the middle. The top-left end sits under the title,
+ * which keeps it readable; the clear band lets the code show through the
+ * middle of the tile.
+ */
+.wash {
+  position: absolute;
+  inset: -70cqh -10% -20cqh;
+  background-image: linear-gradient(
+    -70deg,
+    var(--color-surface) 8%,
+    transparent 45%,
+    transparent 55%,
+    var(--color-surface) 92%
+  );
+}
+
+/* ===========================================================================
+ * Layer 3 — the </> mark
+ * ===========================================================================*/
+
+/*
+ * One 8s cycle, shared by every piece below:
+ *
+ *   0%      15%  25%                     75%  85%     100%
+ *   |-------|~~~~|-----------------------|~~~~|--------|
+ *     </>    open   <  |  >  cursor blinks  close   </>
+ *
+ * Frame 0 is the closed </>, so that's also what reduced-motion visitors see.
+ */
+.mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+
+  font-family: var(--font-code);
+  font-weight: 700;
+  font-size: 62cqh;
+  line-height: 1;
+
+  transition: scale var(--motion-standard) var(--ease-out);
+}
+
+/* Same small lift on hover / focus as the brand tiles. The tile is the <a>. */
+:is(a:hover, a:focus-visible) .mark {
+  scale: 1.06;
+}
+
+/*
+ * Gradient-filled glyphs, like the reference's logo lettering: transparent
+ * text, with the background clipped to the letter shapes.
+ *
+ * Set on each glyph rather than once on .mark, because the brackets move.
+ * Each one carries its own gradient along with it instead of sliding out of
+ * a background that stays put.
+ */
+.angle,
+.slash {
+  background-image: linear-gradient(to bottom, var(--color-accent), var(--tile-accent));
+  background-clip: text;
+  color: transparent;
+}
+
+.angle {
+  animation: spread 8s var(--ease-out) infinite;
+}
+
+/* Each side's travel; one keyframes rule serves both through --spread. */
+.left {
+  --spread: -14cqh;
+}
+
+.right {
+  --spread: 14cqh;
+}
+
+@keyframes spread {
+  0%,
+  15%,
+  85%,
+  100% {
+    translate: 0 0;
+  }
+  25%,
+  75% {
+    translate: var(--spread) 0;
+  }
+}
+
+/* The cursor sits exactly where the slash is, and swaps with it. */
+.middle {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.slash {
+  animation: swap-out 8s linear infinite;
+}
+
+.cursorReveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: swap-in 8s linear infinite;
+}
+
+/*
+ * Two animations, two elements: .cursorReveal fades the cursor in and out with
+ * the brackets, .cursor blinks inside it. Both animate opacity, and one
+ * element can only run one opacity animation at a time — the later would
+ * simply override the earlier — hence the wrapper.
+ */
+.cursor {
+  width: 7cqh;
+  height: 52cqh;
+  border-radius: 2cqh;
+  background-color: var(--color-accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes swap-out {
+  0%,
+  15%,
+  85%,
+  100% {
+    opacity: 1;
+  }
+  22%,
+  78% {
+    opacity: 0;
+  }
+}
+
+@keyframes swap-in {
+  0%,
+  18%,
+  82%,
+  100% {
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

@@ -37,10 +37,20 @@
   /* Used by any tile that sets no accent of its own. */
   --tile-accent: var(--icon-blue);
 
+  /* ---- Code-thumbnail syntax colours ----
+     Pastel stand-ins for keyword / string / function / number highlighting in
+     the Projects tile's scrolling code. Soft on purpose: it's a backdrop. */
+  --code-blue: #7cc4f2;
+  --code-green: #8fd9a8;
+  --code-purple: #c4a7f0;
+  --code-orange: #f5c48a;
+
   /* ---- Type ---- */
   --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Seven-segment face, used only by the dock clock. */
   --font-clock: 'DSEG7 Classic', 'Courier New', monospace;
+  /* System monospace — no download — for code-flavoured artwork. */
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* ---- Geometry ---- */
   --radius-channel: 22px;
