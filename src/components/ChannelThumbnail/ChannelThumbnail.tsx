@@ -1,9 +1,12 @@
 import type { ComponentType } from 'react'
 import { getIcon } from '../ChannelArtwork/ChannelArtwork'
 import styles from './ChannelThumbnail.module.css'
+import { AboutThumb } from './thumbnails/AboutThumb'
 import { GitHubThumb, LinkedInThumb } from './thumbnails/BrandThumb'
+import { ExperienceThumb } from './thumbnails/ExperienceThumb'
 import { MediaThumb } from './thumbnails/MediaThumb'
 import { ProjectsThumb } from './thumbnails/ProjectsThumb'
+import { ResumeThumb } from './thumbnails/ResumeThumb'
 
 /**
  * ChannelThumbnail — the animated banner inside a channel tile.
@@ -39,7 +42,10 @@ import { ProjectsThumb } from './thumbnails/ProjectsThumb'
  *      reduced-motion visitors see.
  */
 const THUMBNAILS: Record<string, ComponentType> = {
+  about: AboutThumb,
   projects: ProjectsThumb,
+  experience: ExperienceThumb,
+  resume: ResumeThumb,
   media: MediaThumb,
   github: GitHubThumb,
   linkedin: LinkedInThumb,

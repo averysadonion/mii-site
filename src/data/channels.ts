@@ -30,7 +30,7 @@ export const channels: Channel[] = [
   },
   {
     id: 'about',
-    title: 'About Me',
+    title: 'About Mii',
     kind: 'internal',
     path: '/about',
     artwork: 'about',
@@ -71,6 +71,8 @@ export const channels: Channel[] = [
      */
     href: import.meta.env.VITE_RESUME_URL,
     artwork: 'resume',
+    // Tinted, like Media, so the white page stands out from the tile.
+    surface: 'tint',
     ariaLabel: 'Resume, opens the PDF in a new tab',
   },
   {

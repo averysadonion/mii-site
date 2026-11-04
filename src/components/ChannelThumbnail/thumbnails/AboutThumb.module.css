@@ -1,0 +1,110 @@
+/*
+ * Fills the ChannelThumbnail frame, and is the size container every cqh below
+ * measures against (1cqh = 1% of this box's height).
+ */
+.thumb {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+/* ===========================================================================
+ * Layer 1 — floating polygons
+ * ===========================================================================*/
+
+/*
+ * Flat, soft-edged shapes in a few blues, like the Wii Menu's backdrops. Each
+ * shape is a square box cut to its outline with clip-path; the shape classes
+ * below only change the outline.
+ *
+ * The base opacity is the peak. The animation overrides it, but under reduced
+ * motion the animation is switched off and the shapes simply sit still,
+ * fully visible.
+ */
+.polygon {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  opacity: var(--peak);
+  rotate: var(--rotate);
+  /* Duration and delay are set per polygon, inline. */
+  animation: float ease-in-out infinite;
+}
+
+/*
+ * Fade in, drift up and turn a little, fade out. While invisible at the end
+ * it snaps back to the start, so each shape reappears where it began.
+ */
+@keyframes float {
+  0% {
+    opacity: 0;
+    translate: 0 6cqh;
+    rotate: var(--rotate);
+  }
+  30%,
+  70% {
+    opacity: var(--peak);
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -10cqh;
+    rotate: calc(var(--rotate) + var(--spin));
+  }
+}
+
+.triangle {
+  clip-path: polygon(50% 6%, 96% 88%, 4% 88%);
+}
+
+.diamond {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.pentagon {
+  clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
+}
+
+.hexagon {
+  clip-path: polygon(25% 7%, 75% 7%, 100% 50%, 75% 93%, 25% 93%, 0 50%);
+}
+
+.blue {
+  background-color: var(--icon-blue);
+}
+
+.cyan {
+  background-color: var(--color-accent);
+}
+
+.pale {
+  background-color: color-mix(in srgb, var(--icon-blue) 35%, var(--color-surface));
+}
+
+/* ===========================================================================
+ * Layer 2 — the Mii, cropped at the waist
+ * ===========================================================================*/
+
+/*
+ * Nearly twice the frame's height, with the top just below the frame's top
+ * edge, so everything from the waist down runs off the bottom of the tile and
+ * the tile's rounded edge crops it. The crop therefore always sits exactly on
+ * the tile's bottom edge, with no measuring needed.
+ *
+ * To show more or less of him: a bigger height zooms in (less body shows), and
+ * a bigger top pushes him down (more of him is cut off).
+ */
+.mii {
+  position: absolute;
+  left: 50%;
+  top: 8cqh;
+  translate: -50% 0;
+  height: 190cqh;
+  /* A soft shadow lifts the figure off the shapes behind it. */
+  filter: drop-shadow(0 2cqh 3cqh rgb(0 0 0 / 0.18));
+  transition: scale var(--motion-standard) var(--ease-out);
+}
+
+/* Same small lift on hover / focus as the other tiles. The tile is the <a>. */
+:is(a:hover, a:focus-visible) .mii {
+  scale: 1.06;
+}

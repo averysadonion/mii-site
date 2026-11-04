@@ -1,0 +1,152 @@
+/*
+ * Fills the ChannelThumbnail frame, and is the size container every cqh below
+ * measures against (1cqh = 1% of this box's height).
+ */
+.thumb {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+/* ===========================================================================
+ * Layer 1 — sliding logo grid (the whole tile background)
+ * ===========================================================================*/
+
+/*
+ * Reaches well past the frame on every side — up behind the title, out past
+ * the tile's padding — so the entire tile is covered even after the tilt
+ * shrinks the far edge. The tile clips the overflow at its rounded corners.
+ *
+ * rotateX(18deg) tips the top away from the viewer, so the rows recede behind
+ * the title like a floor seen from above.
+ *
+ * Slightly translucent: it's a backdrop, and the title sits directly on it.
+ */
+.grid {
+  position: absolute;
+  inset: -75cqh -25% -35cqh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8cqh;
+  overflow: hidden;
+
+  opacity: 0.6;
+  transform: perspective(160cqh) rotateX(18deg);
+}
+
+.row {
+  display: flex;
+  flex: none;
+  /* Exactly two copies wide, so -50% is exactly one copy. */
+  width: max-content;
+  /* Duration is set per row, inline. */
+  animation: slide linear infinite;
+}
+
+/*
+ * Every other row runs backwards, and starts half a square further left so
+ * the columns interleave like brickwork instead of stacking in a checkerboard.
+ */
+.row:nth-child(even) {
+  animation-direction: reverse;
+  margin-left: -24cqh;
+}
+
+@keyframes slide {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -50% 0;
+  }
+}
+
+/*
+ * Each copy carries a trailing gap (padding-right) equal to the gap between
+ * squares. Without it the seam between copy 1 and copy 2 would be a gap
+ * short, and the loop would hitch by that amount every cycle.
+ */
+.copy {
+  display: flex;
+  gap: 8cqh;
+  padding-right: 8cqh;
+}
+
+/* Each logo sits in a small white tile, echoing the channel tiles themselves. */
+.square {
+  flex: none;
+  width: 40cqh;
+  aspect-ratio: 1;
+  padding: 6cqh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 8cqh;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-channel);
+}
+
+.square img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ===========================================================================
+ * Layer 2 — title wash
+ * ===========================================================================*/
+
+/*
+ * Fades only the top-left corner, where the title sits, so the grid still
+ * covers the rest of the tile.
+ */
+.wash {
+  position: absolute;
+  inset: -75cqh -10% 0 -10%;
+  background-image: linear-gradient(
+    150deg,
+    var(--color-surface) 10%,
+    transparent 38%
+  );
+}
+
+/* ===========================================================================
+ * Layer 3 — briefcase, centred like the other tiles' marks
+ * ===========================================================================*/
+
+/*
+ * A white disc behind the icon separates it from the busy grid, the same way
+ * the logo squares sit on white.
+ */
+.badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 68cqh;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-channel);
+  /* currentColor is the tile's accent (slate for Experience). */
+  color: inherit;
+  transition: scale var(--motion-standard) var(--ease-out);
+}
+
+/* Lucide renders a 24px SVG by default; size it to the disc instead. */
+.icon {
+  width: 60%;
+  height: 60%;
+}
+
+/* Same small lift on hover / focus as the other tiles. The tile is the <a>. */
+:is(a:hover, a:focus-visible) .badge {
+  scale: 1.08;
+}
