@@ -75,21 +75,25 @@ export function ChannelTile({ channel }: ChannelTileProps) {
     style: { '--tile-accent': channel.accent } as CSSProperties,
   }
   switch (channel.kind) {
-    // Branding cell. Not a link, not focusable.
+    // Branding cell. Not a link, not focusable. The name and tagline take the
+    // title's place, with the thumbnail slot underneath as on every other tile.
     case 'identity':
       return (
         <div {...TileProps} data-kind="identity">
           <IdentityHeader />
+          <span className={styles.artwork}>
+            <ChannelThumbnail artwork={channel.artwork} />
+          </span>
         </div>
       )
 
-    // Inert "coming soon" cell. Hidden from assistive tech entirely, because
-    // announcing an empty slot is noise rather than information.
+    // Inert "coming soon" cell: just static, like an empty Wii slot. Hidden
+    // from assistive tech entirely, because announcing an empty slot is noise
+    // rather than information.
     case 'placeholder':
       return (
         <div {...TileProps} data-kind="placeholder" aria-hidden="true">
-          <span className={styles.placeholderMark}>+</span>
-          <span className={styles.placeholderText}>{channel.title}</span>
+          <ChannelThumbnail artwork={channel.artwork} />
         </div>
       )
 

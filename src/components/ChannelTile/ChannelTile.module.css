@@ -11,8 +11,9 @@
  *    Background becomes var(--tile-accent); text and icon become
  *    var(--color-on-solid). Both brand colours pass contrast against white.
  *
- * LEAVE ALONE: the placeholder / unavailable rules below. Dashed and muted is
- * correct — those should not read as destinations.
+ * LEAVE ALONE: the placeholder / unavailable rules below. Static (placeholder)
+ * and dashed-and-muted (unavailable) are correct — neither should read as a
+ * destination.
  */
 
 .tile {
@@ -74,7 +75,13 @@
   );
 }
 
-.tile[data-kind='placeholder'],
+/* Empty slots: plain pale grey under the static (see StaticThumb). */
+.tile[data-kind='placeholder'] {
+  background-color: #e6e8ea;
+  box-shadow: none;
+  opacity: 75%;
+}
+
 .tile[data-kind='unavailable'] {
   background-color: var(--color-background);
   border-style: dashed;
@@ -102,12 +109,6 @@
   display: flex;
 }
 
-.placeholderMark {
-  font-size: 1.5rem;
-  text-align: center;
-}
-
-.placeholderText,
 .unavailableNote {
   font-size: 0.8rem;
   color: var(--color-text-muted);

@@ -1,0 +1,101 @@
+/*
+ * Fills the ChannelThumbnail frame, and is the size container every cqh below
+ * measures against (1cqh = 1% of this box's height).
+ *
+ * `perspective` gives the disc's turn depth: without it, rotating around the
+ * vertical axis just squashes the disc flat and back, with no sense of 3D.
+ */
+.thumb {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  perspective: 300cqh;
+}
+
+/*
+ * A pale grey fading up into the tile along the bottom, like a surface for the
+ * disc to stand on. Reaches past the frame's sides and bottom; the tile clips
+ * it at its rounded edge.
+ */
+.floor {
+  position: absolute;
+  inset: 50% -20% -40%;
+  background-image: linear-gradient(to bottom, var(--color-surface), var(--color-background));
+}
+
+/* ===========================================================================
+ * The disc
+ * ===========================================================================*/
+
+/*
+ * Built from layered backgrounds, top layer first:
+ *
+ *   1. the hub: a clear plastic ring with a thin edge, around the centre hole
+ *   2. the data surface: a conic gradient of light and dark greys, which is
+ *      what makes the face look like brushed metal catching the light
+ *
+ * The centre hole itself is cut out with a mask, so the tile shows through it.
+ */
+.disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  height: 100cqh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #9aa1a8;
+
+  background-image:
+    radial-gradient(
+      circle,
+      #eef0f2 0 22%,
+      #a9afb5 22% 23.5%,
+      #dfe2e5 23.5% 30%,
+      #b9bfc5 30% 31%,
+      transparent 31%
+    ),
+    conic-gradient(
+      #d9dde1,
+      #f8f9fa 10%,
+      #aeb4ba 22%,
+      #eef0f2 35%,
+      #c2c7cc 50%,
+      #f8f9fa 62%,
+      #a9afb5 75%,
+      #e6e9ec 88%,
+      #d9dde1
+    );
+
+  /* Cuts the centre hole: transparent in the middle, opaque everywhere else. */
+  mask-image: radial-gradient(circle, transparent 0 9%, #000 9.5%);
+
+  /* Soft, like the emulator's half-opacity disc, so it doesn't outshout the name. */
+  opacity: 0.75;
+
+  animation: turn 12s ease-in-out infinite;
+}
+
+/*
+ * Turn, pause, turn, pause:
+ *
+ *   0%      20%                50%      70%                100%
+ *   |~~~~~~~|------------------|~~~~~~~~|------------------|
+ *   0 → 180°      holds          180 → 360°     holds
+ *
+ * Uses the individual `rotate` property with an axis (`y`), which is still a
+ * transform, so it animates as smoothly as one.
+ */
+@keyframes turn {
+  0% {
+    rotate: y 0deg;
+  }
+  20%,
+  50% {
+    rotate: y 180deg;
+  }
+  70%,
+  100% {
+    rotate: y 360deg;
+  }
+}

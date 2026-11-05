@@ -7,7 +7,7 @@
  */
 export const identity = {
   name: 'Hani Algherwi',
-  tagline: '4th year CS @ UWO | AI + infra',
+  tagline: '4th year CS @ UWO | AI + Infra',
   /** The dock's Contact button opens this as a mailto: link. */
   email: 'hani.algherwi@gmail.com',
 }
