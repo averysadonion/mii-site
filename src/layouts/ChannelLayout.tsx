@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import roundButton from '../styles/roundButton.module.css'
 import styles from './ChannelLayout.module.css'
 
 type ChannelLayoutProps = {
@@ -24,8 +25,9 @@ export function ChannelLayout({ title, children }: ChannelLayoutProps) {
   return (
     <section className={styles.panel} aria-label={title}>
       <header className={styles.header}>
-        <Link to="/" className={styles.back}>
-          ← Back
+        {/* The dock buttons' glossy look, stretched into a pill to fit the word. */}
+        <Link to="/" className={`${roundButton.roundButton} ${styles.back}`}>
+          Back
         </Link>
         <h2 className={styles.title}>{title}</h2>
       </header>

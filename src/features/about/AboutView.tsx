@@ -9,7 +9,7 @@ import styles from './AboutView.module.css'
  */
 export function AboutView() {
   return (
-    <ChannelLayout title="About Me">
+    <ChannelLayout title="About Mii">
       <div className={styles.about}>
         <article className={styles.bioCard}>
           {about.bio.map((paragraph) => (
