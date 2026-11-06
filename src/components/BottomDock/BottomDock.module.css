@@ -47,8 +47,40 @@
   z-index: 0;
 }
 
-.curveFill {
-  fill: var(--color-surface);
+/*
+ * The dock's grey gradient. A <path> can't take a CSS background, so the
+ * gradient is an SVG <linearGradient> in BottomDock.tsx, and the path points
+ * at it with fill="url(#…)".
+ *
+ * That path deliberately has no class setting `fill`: a CSS rule beats an SVG
+ * attribute, so a CSS fill would paint over the gradient.
+ *
+ * The colours still come from tokens, because a gradient stop's colour is the
+ * CSS property `stop-color`, which a class can set like any other.
+ */
+.dockTop {
+  stop-color: var(--color-dock-top);
+}
+
+.dockMid {
+  stop-color: var(--color-dock-mid);
+}
+
+.dockBottom {
+  stop-color: var(--color-dock-bottom);
+}
+
+/*
+ * The thick line that becomes the shadow under the edge (see BottomDock.tsx).
+ * Half the stroke falls below the edge after clipping, so 40 here makes a
+ * band 20 viewBox units deep (about a sixth of the dock), which the blur then
+ * softens. Wider = a deeper shadow; opacity = how dark it gets.
+ */
+.edgeShadow {
+  fill: none;
+  stroke: var(--color-dock-shadow);
+  stroke-width: 40;
+  opacity: 0.7;
 }
 
 .curveEdge {
@@ -132,7 +164,18 @@
     min-height: 5.5rem;
     padding: 0 var(--space-3);
     border-top: 3px solid var(--color-accent);
-    background-color: var(--color-surface);
+    /*
+     * The SVG is hidden here, so the flat bar gets the same shading in CSS.
+     * The edge is straight now, so a plain gradient can follow it: the shadow
+     * colour at the very top fading into the base gradient.
+     */
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-dock-shadow),
+      var(--color-dock-top) 20%,
+      var(--color-dock-mid) 50%,
+      var(--color-dock-bottom)
+    );
   }
 
   .control {

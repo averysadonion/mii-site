@@ -81,6 +81,22 @@
   /* ---- Layering ---- */
   --z-dock: 20;
   --z-panel: 30;
+
+  /*
+   * dock colouring — cool, faintly lavender greys. Top to bottom:
+   *   shadow  the dark band hugging the cyan edge
+   *   top     where the base gradient starts, under that shadow
+   *   mid     the lightest point, level with the dock buttons
+   *   bottom  a touch darker again at the screen edge
+   */
+  --color-dock-shadow: #a4a7ae;
+  --color-dock-top: #cbccd2;
+  --color-dock-mid: #dcdce2;
+  --color-dock-bottom: #cdced6;
+  --color-button-top: #ffffff;
+  --color-button-bottom: #d9dee1;
+  --color-button-border: #aeb6bb;
+
 }
 
 /*
