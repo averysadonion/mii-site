@@ -2,8 +2,8 @@
  * Glossy round button, like the Wii Menu's dock buttons: a silver sphere with
  * a constant cyan ring that pops toward you on hover.
  *
- * Shared, because the dock's Home and Contact buttons use it now and Phase 3's
- * scroll buttons will reuse it. It sets only the LOOK; size and placement
+ * Shared by the dock's Home and Contact buttons and the round − / + that pops
+ * out of ScrollMenu's arrows. It sets only the LOOK; size and placement
  * belong to whoever uses it.
  *
  * Usage:

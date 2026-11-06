@@ -112,6 +112,14 @@
   --color-button-bottom: #bfc1c4;
   --color-button-icon: #6b7177;
 
+  /*
+   * ScrollMenu's resting arrows: a bright cyan, palest through the middle,
+   * with a dark blue outline.
+   */
+  --color-arrow-top: #5abdef;
+  --color-arrow-mid: #c6f7ff;
+  --color-arrow-bottom: #4ad6ff;
+  --color-arrow-outline: #1d4f9e;
 }
 
 /*

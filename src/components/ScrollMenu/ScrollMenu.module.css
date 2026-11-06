@@ -1,0 +1,283 @@
+/**
+ * Horizontal card carousel (ScrollMenu.tsx).
+ *
+ * The current card is centred, its neighbours peek in dimmed on either side,
+ * and a small arrow sits near each edge of the window. Hovering an arrow pops
+ * a round − / + button out of it.
+ */
+
+.scrollMenu {
+  /* 22rem on desktop, but never wider than 75% of a phone screen. */
+  --card-width: min(22rem, 75vw);
+  /*
+   * Width of the soft fade at each edge of the row. Wide enough that, on
+   * narrower windows where the arrows sit over the row, they sit over the
+   * faded-out part rather than a readable card.
+   */
+  --fade: 3.5rem;
+
+  /* Button parts: the resting arrow, and the round button that pops out. */
+  --arrow-height: 2.75rem;
+  --disc-size: 4.5rem;
+  /*
+   * How far the disc slides over the arrow. Just enough for the disc's edge
+   * to land in the curved base: the base starts 3 units into the arrow's
+   * 44-tall viewBox and dips 5.4 more, so 8.4 / 44 of the arrow's height.
+   * Worked out from --arrow-height, so it still fits at the mobile size.
+   */
+  --disc-overlap: calc(var(--arrow-height) * 8.4 / 44);
+
+  /* The buttons are positioned against this. */
+  position: relative;
+}
+
+.list {
+  /* offsetLeft, used to centre a card in ScrollMenu.tsx, is measured from here. */
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: var(--space-4);
+  margin: 0;
+  list-style: none;
+
+  /*
+   * Side padding of half the row minus half a card. That's exactly enough
+   * space for the FIRST card to scroll to the centre, and the last one too.
+   * Without it, the end cards could never be centred, so they could never be
+   * current.
+   *
+   * The percentage is of the row's own width, so this holds at any size.
+   *
+   * The bottom padding is unrelated: it gives the cards' box-shadows room so
+   * the overflow doesn't clip them.
+   */
+  padding: 0 calc(50% - var(--card-width) / 2) var(--space-3);
+
+  /*
+   * Snapping: wherever a swipe or scroll lets go, the row settles with the
+   * nearest card dead centre, so there's always exactly one current card.
+   */
+  scroll-snap-type: x mandatory;
+
+  /*
+   * No scrollbar. The buttons are the visual hint now, and touch swiping,
+   * trackpads and Shift+wheel still scroll.
+   *   scrollbar-width   Firefox, Chrome, Safari 18.2+
+   *   ::-webkit-scrollbar (below)  older Safari
+   */
+  scrollbar-width: none;
+
+  /*
+   * Soft edges instead of a blunt cut, so the row reads as continuing.
+   *
+   * In a mask, black means visible and transparent means hidden: invisible at
+   * the very edge, fully visible --fade in, mirrored on the right. The mask
+   * is anchored to the element, not the content, so it stays put while cards
+   * scroll underneath it.
+   */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--fade),
+    black calc(100% - var(--fade)),
+    transparent 100%
+  );
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Glide between cards, unless the visitor's OS asks for reduced motion; then
+ * the button jumps straight there. ScrollMenu.tsx never passes `behavior`,
+ * so this one rule decides for both swipes and button clicks.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .list {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Flex items shrink by default. `flex: 0 0 …` refuses that, so the row
+ * overflows, and overflow is what makes it scroll.
+ *
+ * `display: flex` lets the card fill the <li> in both dimensions: the default
+ * `align-items: stretch` handles height, and `flex: 1` below handles width.
+ * That's what keeps every card the same size whatever its text.
+ */
+.item {
+  flex: 0 0 var(--card-width);
+  display: flex;
+  scroll-snap-align: center;
+  transition: opacity var(--motion-standard) var(--ease-out);
+}
+
+.item > * {
+  flex: 1;
+}
+
+/* Every card but the current one fades back, so the eye lands on the centre. */
+.item[data-current='false'] {
+  opacity: 0.45;
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * The − / + buttons
+ * ---------------------------------------------------------------------------
+ *
+ * Each button is a transparent box holding two parts side by side:
+ *
+ *   next:      [ disc ][arrow]       the disc slides over the arrow's base,
+ *   previous:  [arrow][ disc ]       so the tip still pokes out past it
+ *
+ * At rest the disc is scaled to 0, so only the arrow shows. Hover or keyboard
+ * focus grows the disc out from the arrow's side.
+ */
+.button {
+  position: absolute;
+  /*
+   * Vertically centred on the row. `top` rather than translate(-50%), so
+   * nothing here fights the translate the shared roundButton style uses.
+   */
+  top: calc(50% - var(--disc-size) / 2);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: var(--disc-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/*
+ * Near the window's edges, not the row's: 5vw in from the side of the window,
+ * like the original.
+ *
+ * The row is narrower than the window (the panel caps it at 960px), so this
+ * reaches outward past the row's own edge. In `left`, 100% is the row's width,
+ * which makes (100vw - 100%) / 2 the gap between the row and the window edge.
+ * Subtracting that from 5vw gives a negative offset into the margin.
+ *
+ * min(0px, …) stops it ever moving inward: on a window too narrow for that
+ * margin, the arrows sit at the row's edge, over the fade.
+ */
+.previous {
+  left: min(0px, 5vw - (100vw - 100%) / 2);
+  /* Same markup as .next ([disc][arrow]), laid out the other way round. */
+  flex-direction: row-reverse;
+}
+
+.next {
+  right: min(0px, 5vw - (100vw - 100%) / 2);
+}
+
+.arrow {
+  flex: none;
+  height: var(--arrow-height);
+  /* The SVG is drawn 25 wide by 44 tall. */
+  aspect-ratio: 25 / 44;
+  overflow: visible;
+}
+
+/* The arrow is drawn pointing right; flip it for the − side. */
+.previous .arrow {
+  scale: -1 1;
+}
+
+.arrowTop {
+  stop-color: var(--color-arrow-top);
+}
+
+.arrowMid {
+  stop-color: var(--color-arrow-mid);
+}
+
+.arrowBottom {
+  stop-color: var(--color-arrow-bottom);
+}
+
+.arrowEdge {
+  stroke: var(--color-arrow-outline);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/*
+ * The round − / + button. Its look (gloss, cyan ring) is the shared
+ * roundButton style; here it only gets a size, a resting scale of 0, and the
+ * grow-in transition.
+ */
+.disc {
+  flex: none;
+  width: var(--disc-size);
+  height: var(--disc-size);
+  scale: 0;
+  transition: scale var(--motion-fast) var(--ease-out);
+}
+
+/* Grow from the arrow's side, and tuck in over the arrow's base. */
+.next .disc {
+  margin-right: calc(-1 * var(--disc-overlap));
+  transform-origin: right;
+}
+
+.previous .disc {
+  margin-left: calc(-1 * var(--disc-overlap));
+  transform-origin: left;
+}
+
+/*
+ * Pop the disc out on hover, but not when there's nowhere to go. Keyboard
+ * focus always shows it, even at the ends, because that's where the focus
+ * outline is drawn.
+ */
+.button:not([aria-disabled='true']):hover .disc,
+.button:focus-visible .disc {
+  scale: 1;
+}
+
+/*
+ * roundButton's own hover lift would apply only while the pointer happens to
+ * be over the disc itself, not anywhere else on the button. Turn it off so
+ * the pop looks the same wherever you hover.
+ */
+.button .disc:hover {
+  translate: none;
+}
+
+/*
+ * The focus outline goes round the disc rather than the button's whole
+ * rectangle, which is mostly empty space.
+ */
+.button:focus-visible {
+  outline: none;
+}
+
+.button:focus-visible .disc {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* At either end: the arrow dims, and the click does nothing (see step()). */
+.button[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Sized relative to the disc, so the icon shrinks with it on mobile. */
+.icon {
+  width: 90%;
+  height: 90%;
+}
+
+@media (max-width: 699px) {
+  .scrollMenu {
+    --arrow-height: 2.25rem;
+    --disc-size: 3.5rem;
+  }
+}

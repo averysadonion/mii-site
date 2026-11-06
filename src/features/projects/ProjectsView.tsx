@@ -1,29 +1,27 @@
 import { projects } from '../../data/projects'
 import { ChannelLayout } from '../../layouts/ChannelLayout'
 import { Card } from '../../components/Card/Card'
-import styles from '../../styles/scrollMenu.module.css'
+import { ScrollMenu } from '../../components/ScrollMenu/ScrollMenu'
 
 /**
  * Index of featured projects. Each entry links to its own detail route.
  *
- * Card owns the linking, so this view only supplies the data and the list
- * semantics — the <ul>/<li> is what makes a screen reader announce
- * "list, 3 items".
+ * Card owns the linking and ScrollMenu owns the list semantics (its <ul>/<li>
+ * is what makes a screen reader announce "list, 5 items"), so this view only
+ * supplies the data.
  */
 export function ProjectsView() {
   return (
     <ChannelLayout title="Projects">
-      <ul className={styles.scrollMenu}>
-        {/**
-         * Cards are presented via horizontal scroll view which can be
-         * progressed using the arrow icons
-         */}
+      {/**
+       * Cards are presented via horizontal scroll view which can be
+       * progressed using the − / + buttons
+       */}
+      <ScrollMenu label="Projects">
         {projects.map((project) => (
-          <li key={project.id}>
-            <Card card={project} to={`/projects/${project.id}`} />
-          </li>
+          <Card key={project.id} card={project} to={`/projects/${project.id}`} />
         ))}
-      </ul>
+      </ScrollMenu>
     </ChannelLayout>
   )
 }

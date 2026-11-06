@@ -1,13 +1,13 @@
 import { photos } from '../../data/media'
 import { ChannelLayout } from '../../layouts/ChannelLayout'
 import { PhotoCard } from '../../components/PhotoCard/PhotoCard'
-import styles from '../../styles/scrollMenu.module.css'
+import { ScrollMenu } from '../../components/ScrollMenu/ScrollMenu'
 
 /**
  * Media / Photos channel — a horizontal carousel of PhotoCards.
  *
- * Uses the same scrollMenu styles as Projects and Experience, so all three
- * carousels share the fade, equal card heights and scroll behaviour.
+ * Uses the same ScrollMenu as Projects and Experience, so all three carousels
+ * share the buttons, fade, equal card heights and scroll behaviour.
  */
 export function MediaView() {
   return (
@@ -17,13 +17,11 @@ export function MediaView() {
        * makes the expression evaluate to 0, and React renders that 0 as text.
        */}
       {photos.length ? (
-        <ul className={styles.scrollMenu}>
+        <ScrollMenu label="Photos">
           {photos.map((photo) => (
-            <li key={photo.id}>
-              <PhotoCard photo={photo} />
-            </li>
+            <PhotoCard key={photo.id} photo={photo} />
           ))}
-        </ul>
+        </ScrollMenu>
       ) : (
         // TODO: remove once src/data/media.ts has photos.
         <p>Photos coming soon.</p>

@@ -104,8 +104,8 @@
 
 /* Sized relative to the button, so the icons shrink with it on mobile. */
 .icon {
-  width: 46%;
-  height: 46%;
+  width: 50%;
+  height: 50%;
 }
 
 .clock {
