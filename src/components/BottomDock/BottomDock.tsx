@@ -1,8 +1,17 @@
+import { Mail } from 'lucide-react'
 import { useId } from 'react'
 import { Link } from 'react-router'
 import { identity } from '../../data/identity'
 import { useClock } from '../../hooks/useClock'
+import roundButton from '../../styles/roundButton.module.css'
+import { HomeMark } from '../HomeMark/HomeMark'
 import styles from './BottomDock.module.css'
+
+/*
+ * Both dock buttons: the shared glossy look (roundButton) plus the dock's own
+ * size and stacking (styles.control).
+ */
+const controlClass = `${roundButton.roundButton} ${styles.control}`
 
 /**
 const timeFormat = new Intl.DateTimeFormat(undefined, {
@@ -143,8 +152,13 @@ export function BottomDock() {
         </svg>
       }
 
-      <Link to="/" className={styles.control}>
-        Home
+      {/*
+       * Icon-only, so the label has to come from aria-label: without it a
+       * screen reader would announce an unnamed "link". The icons themselves
+       * are aria-hidden, because the label already says what they mean.
+       */}
+      <Link to="/" className={controlClass} aria-label="Home">
+        <HomeMark className={styles.icon} aria-hidden="true" />
       </Link>
       <time className={styles.clock} dateTime={now.toISOString()}>
         <span className={styles.time}>{time}</span>
@@ -158,10 +172,10 @@ export function BottomDock() {
        */}
       <a
         href={`mailto:${identity.email}`}
-        className={styles.control}
+        className={controlClass}
         aria-label={`Email ${identity.name}`}
       >
-        Contact
+        <Mail className={styles.icon} aria-hidden="true" />
       </a>
     </footer>
   )

@@ -1,0 +1,94 @@
+/**
+ * Glossy round button, like the Wii Menu's dock buttons: a silver sphere with
+ * a constant cyan ring that pops toward you on hover.
+ *
+ * Shared, because the dock's Home and Contact buttons use it now and Phase 3's
+ * scroll buttons will reuse it. It sets only the LOOK; size and placement
+ * belong to whoever uses it.
+ *
+ * Usage:
+ *   import roundButton from '../../styles/roundButton.module.css'
+ *   <a className={`${roundButton.roundButton} ${styles.mySize}`} aria-label="…">
+ *     <Icon aria-hidden="true" />
+ *   </a>
+ *
+ * Size the icon inside as a percentage of the button (e.g. width: 45%), so it
+ * scales with the button at every breakpoint.
+ */
+
+.roundButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  background-image: linear-gradient(to bottom, var(--color-button-top), var(--color-button-bottom));
+  color: var(--color-button-icon);
+  text-decoration: none;
+
+  /*
+   * Layered shadows are what make it look convex rather than flat:
+   *   1. a crisp white line just inside the top edge — light catching the rim
+   *   2. soft darkness inside the bottom edge — the underside in shade
+   *   3. the ordinary drop shadow, lifting it off the dock
+   */
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 90%),
+    inset 0 -3px 6px rgb(0 0 0 / 12%),
+    var(--shadow-channel);
+
+  /*
+   * Separate translate and scale properties, rather than one transform, so
+   * the hover lift and the press squash below can each change one without
+   * restating the other.
+   */
+  transition-property: translate, scale, box-shadow;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+/*
+ * The gloss: a soft white highlight across the top half, like light on a
+ * curved glass surface. Drawn over the icon too, as real gloss would be.
+ * pointer-events: none so it never gets in the way of a click.
+ */
+.roundButton::after {
+  content: '';
+  position: absolute;
+  top: 6%;
+  left: 15%;
+  right: 15%;
+  height: 45%;
+  border-radius: 50%;
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 75%), rgb(255 255 255 / 0%));
+  pointer-events: none;
+}
+
+/*
+ * Pop on hover and keyboard focus, like the channel tiles: lift, grow a
+ * little, and swap the drop shadow for the tiles' cyan glow. The ring stays
+ * cyan throughout.
+ */
+.roundButton:hover,
+.roundButton:focus-visible {
+  translate: 0 -3px;
+  scale: 1.08;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 90%),
+    inset 0 -3px 6px rgb(0 0 0 / 12%),
+    var(--shadow-channel-active);
+}
+
+/* Keyboard focus also gets a visible outline, outside the ring. */
+.roundButton:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* A quick squash while pressed, so a click feels physical. */
+.roundButton:active {
+  scale: 0.96;
+}

@@ -23,6 +23,14 @@
   --color-background-top: #fafbfc;
   --color-background-bottom: #e8ecee;
 
+  /*
+   * The menu's striped backdrop (MenuLayout.module.css): three neutral greys,
+   * no white, repeating every 8px. Sampled from the Wii Menu's look.
+   */
+  --color-stripe-light: #ececec;
+  --color-stripe-dark: #e2e2e2;
+  --color-stripe-mid: #e7e7e7;
+
   /* Tile headings in the mockup are a deeper navy than body text. */
   --color-heading: #1a3055;
   /* Text colour used on top of a solid-accent tile. */
@@ -93,9 +101,16 @@
   --color-dock-top: #cbccd2;
   --color-dock-mid: #dcdce2;
   --color-dock-bottom: #cdced6;
-  --color-button-top: #ffffff;
-  --color-button-bottom: #d9dee1;
-  --color-button-border: #aeb6bb;
+
+  /*
+   * Round glossy buttons (src/styles/roundButton.module.css): light silver at
+   * the top shading to a mid grey, with a darker grey icon. The icon is a
+   * shade darker than a real Wii button's so it keeps 3:1 contrast against
+   * the button, the minimum for a meaningful graphic.
+   */
+  --color-button-top: #eeeff0;
+  --color-button-bottom: #bfc1c4;
+  --color-button-icon: #6b7177;
 
 }
 

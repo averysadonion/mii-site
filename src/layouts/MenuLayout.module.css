@@ -7,26 +7,26 @@
   min-height: 100dvh;
 
   /*
-   * Two stacked layers, painted top-first:
-   *   1. fine horizontal banding — the Wii menu's subtle brushed texture
-   *   2. a soft vertical gradient, lightest at the top
-   * Both are gradients, so there is no image to download and it stays crisp
-   * at any zoom level.
+   * The Wii menu's fine horizontal banding: an 8px strip of three greys,
+   * repeated down the page.
+   *
+   *   0–2px  light
+   *   2–5px  dark
+   *   5–8px  mid
+   *
+   * Each colour is listed twice, at its start and end position, which makes
+   * hard edges between the bands instead of soft blends. It's a gradient, so
+   * there's no image to download and it stays crisp at any zoom level.
    */
-  background-image:
-    repeating-linear-gradient(
-      to bottom,
-      rgb(255 255 255 / 55%) 0,
-      rgb(255 255 255 / 55%) 2px,
-      transparent 2px,
-      transparent 7px
-    ),
-    linear-gradient(
-      to bottom,
-      var(--color-background-top) 0%,
-      var(--color-background) 45%,
-      var(--color-background-bottom) 100%
-    );
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-stripe-light) 0,
+    var(--color-stripe-light) 2px,
+    var(--color-stripe-dark) 2px,
+    var(--color-stripe-dark) 5px,
+    var(--color-stripe-mid) 5px,
+    var(--color-stripe-mid) 8px
+  );
   background-attachment: fixed;
 }
 
