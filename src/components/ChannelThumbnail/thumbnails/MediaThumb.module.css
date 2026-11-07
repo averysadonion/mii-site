@@ -72,13 +72,13 @@
  * the <a>, so it is the hovered ancestor. Element selectors like `a` aren't
  * renamed by CSS Modules, so this works from inside this file.
  */
-:is(a:hover, a:focus-visible) .back {
+/*:is(a:hover, a:focus-visible) .back {
   translate: calc(-50% + 24cqh) calc(-50% - 4cqh);
 }
 
 :is(a:hover, a:focus-visible) .front {
   translate: calc(-50% - 24cqh) calc(-50% + 4cqh);
-}
+}*/
 
 /* A small rock either side of each card's own tilt. */
 @keyframes sway {

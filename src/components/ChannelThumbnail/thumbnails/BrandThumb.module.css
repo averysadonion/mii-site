@@ -41,9 +41,11 @@
 }
 
 /* A small lift on hover or keyboard focus. The tile itself is the <a>. */
+/* TEMP: hover grow disabled to preview the tile ring on its own.
 :is(a:hover, a:focus-visible) .logo {
   scale: 1.06;
 }
+*/
 
 /*
  * The rising squares. This layer spans the frame's full width and is taller

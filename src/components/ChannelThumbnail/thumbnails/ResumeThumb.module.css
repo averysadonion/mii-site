@@ -71,9 +71,11 @@
 }
 
 /* Same small lift on hover / focus as the other tiles. The tile is the <a>. */
+/* TEMP: hover grow disabled to preview the tile ring on its own.
 :is(a:hover, a:focus-visible) .page {
   scale: 1.06;
 }
+*/
 
 /*
  * Rises slightly as it fades in. translate is restated in full, centring
