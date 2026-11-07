@@ -1,7 +1,7 @@
 import type { Card } from './types'
 import RBCLogo from '../assets/logos/rbc.svg'
 import KevaresImg from '../assets/logos/kevares.avif'
-import ChromaticLogo from '../assets/logos/chromaticdata_logo.jpeg'
+import ChromaticLogo from '../assets/logos/chromaticdata_logo.png'
 import OnionImg from '../assets/logos/onion.png'
 
 /**
