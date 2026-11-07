@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useLocation, useViewTransitionState } from 'react-router'
 import type { Channel } from '../../data/types'
 import { IdentityHeader } from '../IdentityHeader/IdentityHeader'
 import styles from './ChannelTile.module.css'
@@ -74,6 +74,9 @@ export function ChannelTile({ channel }: ChannelTileProps) {
     'data-surface': channel.surface,
     style: { '--tile-accent': channel.accent } as CSSProperties,
   }
+
+  const onMenu = useLocation().pathname === '/'
+
   switch (channel.kind) {
     // Branding cell. Not a link, not focusable. The name and tagline take the
     // title's place, with the thumbnail slot underneath as on every other tile.
@@ -100,8 +103,15 @@ export function ChannelTile({ channel }: ChannelTileProps) {
     // Navigates inside the app. <Link> updates the URL without a page reload.
     case 'internal':
       if (!channel.path) return <UnavailableTile channel={channel} />
+      const transitioning = useViewTransitionState(channel.path)
       return (
-        <Link to={channel.path} {...TileProps} aria-label={channel.ariaLabel}>
+        <Link
+          to={channel.path}
+          viewTransition
+          {...TileProps}
+          style={transitioning && onMenu ? { viewTransitionName: 'channel-panel' } : undefined}
+          aria-label={channel.ariaLabel}
+        >
           <TileFace channel={channel} />
         </Link>
       )

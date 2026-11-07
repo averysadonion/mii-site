@@ -20,7 +20,10 @@ import type { Photo } from './types'
 
 // Import all photos from assets/photos
 const photos: Photo[] = []
-const photosImport: Record<string, string> = import.meta.glob('../assets/photos/*.*', { eager: true, import: 'default'})
+const photosImport: Record<string, string> = import.meta.glob('../assets/photos/*.*', {
+  eager: true,
+  import: 'default',
+})
 for (const path in photosImport) {
   photos.push({
     id: path.split('/').pop()?.split('.')[0] || path,

@@ -106,11 +106,7 @@
 .wash {
   position: absolute;
   inset: -75cqh -10% 0 -10%;
-  background-image: linear-gradient(
-    150deg,
-    var(--color-surface) 10%,
-    transparent 38%
-  );
+  background-image: linear-gradient(150deg, var(--color-surface) 10%, transparent 38%);
 }
 
 /* ===========================================================================

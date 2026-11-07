@@ -31,10 +31,22 @@ export function MediaThumb() {
        * photo following the cursor if someone click-drags the tile.
        */}
       <span className={`${styles.polaroid} ${styles.back}`}>
-        <img className={styles.photo} src={backPhoto.src} alt="" decoding="async" draggable={false} />
+        <img
+          className={styles.photo}
+          src={backPhoto.src}
+          alt=""
+          decoding="async"
+          draggable={false}
+        />
       </span>
       <span className={`${styles.polaroid} ${styles.front}`}>
-        <img className={styles.photo} src={frontPhoto.src} alt="" decoding="async" draggable={false} />
+        <img
+          className={styles.photo}
+          src={frontPhoto.src}
+          alt=""
+          decoding="async"
+          draggable={false}
+        />
       </span>
     </span>
   )
