@@ -85,7 +85,7 @@
   --motion-fast: 160ms;
   --motion-standard: 240ms;
   /* The channel tiles' hover ring fading out: slow enough to watch it go. */
-  --motion-slow: 350ms;
+  --motion-slow: 300ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
 
   /* ---- Layering ---- */

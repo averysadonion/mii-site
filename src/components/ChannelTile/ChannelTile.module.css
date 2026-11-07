@@ -38,7 +38,7 @@
   overflow: hidden;
 
   /*
-   * The hover ring, at rest: already drawn, but transparent and pulled 8px
+   * The hover ring, at rest: already drawn, but transparent and pulled
    * INSIDE the tile by the negative offset. Outlines follow border-radius, so
    * it's a smaller rounded rectangle sitting just within the edge.
    */
