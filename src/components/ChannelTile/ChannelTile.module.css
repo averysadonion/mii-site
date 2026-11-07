@@ -31,24 +31,46 @@
   /*
    * Clips thumbnails at the tile's rounded edge, so they can paint anywhere
    * inside the tile (behind the title included) without spilling out.
-   * overflow never clips an element's own outline or box-shadow, so the
-   * hover ring and glow are unaffected.
+   * overflow never clips an element's own outline, so the hover ring below
+   * is unaffected.
    */
   position: relative;
   overflow: hidden;
-  /* property duration timing delay behaviour*/
-  transition-property: transform, box-shadow, border-color;
-  transition-duration: var(--motion-fast);
-  transition-timing-function: var(--ease-out);
+
+  /*
+   * The hover ring, at rest: already drawn, but transparent and pulled 8px
+   * INSIDE the tile by the negative offset. Outlines follow border-radius, so
+   * it's a smaller rounded rectangle sitting just within the edge.
+   */
+  outline: 3px solid transparent;
+  outline-offset: -10px;
+  transition-property: outline-offset, outline-color;
+
+  /*
+   * This timing is the way OUT: a transition uses the timing of the state
+   * it's moving TO, and leaving hover moves back to this rule. Slow and even,
+   * so the ring visibly shrinks and fades after the pointer moves on.
+   */
+  transition-duration: var(--motion-slow);
+  transition-timing-function: ease-in-out;
 }
 
-/* TODO: make only the highlighted border translate instead of the whole tile */
-/* hovering on tile, highlight border*/
+/*
+ * Hover or keyboard focus: the ring fades in to cyan while expanding outward
+ * from inside the tile to just past its edge, like the Wii Menu.
+ *
+ * This rule's timing is the way IN: short, and ease-out so most of the
+ * movement happens straight away. The ring snaps on as soon as you point at
+ * a tile, then lingers on the way out (above).
+ *
+ * The tile itself doesn't move. Only the ring does.
+ */
 .tile:focus-visible,
 .tile:not([data-kind='placeholder'], [data-kind='unavailable']):hover {
-  transform: translateY(-3px);
-  outline: 3px solid var(--color-accent);
-  box-shadow: var(--shadow-channel-active);
+  outline-color: var(--color-accent);
+  outline-offset: 2px;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
 }
 
 /*
