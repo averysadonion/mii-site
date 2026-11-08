@@ -5,6 +5,9 @@ import ChromeIcon from '../assets/logos/chrome.svg'
 import ResyLogo from '../assets/logos/resy.png'
 import MediumIcon from '../assets/logos/medium-icon.svg'
 import BotIcon from '../assets/logos/bot.svg'
+import DevpostIcon from '../assets/logos/devpost.png'
+import SpaceTimedojoLogo from '../assets/logos/spacetimedojo.png'
+import HoloChessImg from '../assets/media/holochess.jpg'
 
 /**
  * Featured project content, as Card objects.
@@ -23,6 +26,22 @@ import BotIcon from '../assets/logos/bot.svg'
  */
 export const projects: Card[] = [
   {
+    id: 'spacetimedojo',
+    title: 'SpacetimeDojo',
+    image: {
+      src: SpaceTimedojoLogo,
+      alt: 'SpacetimeDojo Logo',
+    },
+    subtitle: 'OpenCV, PyTorch, MediaPipe, Python, Apple Core Motion SDK, TypeScript, next.js, three.js',
+    description:
+      'Built an adaptive boxing training system using computer vision and AirPods as motion controllers. Trained a CNN on the collected motion data to recognize and respond to user movements in real time. Please watch our demo video it\'s pretty cool.',
+    date: '2026',
+    links: [
+      { label: 'Github', href: 'https://github.com/anthskti/claude-tyson', icon: GithubIcon },
+      { label: 'Devpost', href: 'https://devpost.com/software/claude-tyson', icon: DevpostIcon }
+    ],
+  },
+  {
     id: 'x-tuner',
     title: 'X Tuner',
     image: {
@@ -34,12 +53,12 @@ export const projects: Card[] = [
       'Built a Chrome extension that filters ragebait and negative X content in real time using a local inference text classifier.',
     date: '2026',
     links: [
-      { label: 'Github', href: 'https://github.com/averysadonion/x-tuner', icon: GithubIcon },
+      /* { label: 'Github', href: 'https://github.com/averysadonion/x-tuner', icon: GithubIcon },
       {
         label: 'Chrome Store Download',
         href: 'https://chromewebstore.google.com/',
         icon: ChromeIcon,
-      },
+      }, */
     ],
   },
   {
@@ -75,18 +94,14 @@ export const projects: Card[] = [
   {
     id: 'holochess',
     title: 'HoloChess',
+    image: {
+      src: HoloChessImg,
+      alt: 'HoloChess board',
+    },
     subtitle: 'Python, OpenCV, Raspberry Pi, Arduino, GraphQL, PostgreSQL',
     description:
       'Robotic chessboard using computer vision and embedded control, built at UofTHacks.',
-    // TODO: confirm the date of the hackathon.
     date: '2024',
-    // TODO: add a photo of the board and/or an architecture diagram.
-    // TODO: add repo and Devpost URLs.
-    /**
-    problem: 'TODO: what problem or motivation drove the project.',
-    contributions: ['TODO: which parts Hani owned, e.g. vision, firmware, or backend.'],
-    outcomes: ['TODO: two or three concrete technical or measurable results.'],
-    */
   },
 ]
 

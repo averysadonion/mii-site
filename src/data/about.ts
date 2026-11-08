@@ -13,8 +13,9 @@ export const about: About = {
   bio: [
     "Hi, I'm Hani! \n Here's a bit about me:",
     "I'm a 4th year CS student at Western University with an affinity for infrastructure, AI, and backend systems",
-    'Previously worked as a SWE intern at RBC, where I developed and maintained production SRE tooling for core banking apps, integrating AI agents with a Spark-based data pipeline, improving our Elasticsearch observability infrastructure, and building automation workflows for monitoring and remediation across 800+ applications.',
-    'Additionally have a diverse range of technical and entrepreneurial experiences, ranging from scaling an ecommerce business to 1M+ in sales, to previous internships at robotics and data management startups, experiences that have strengthened my technical ownership and ability to build in fast-paced environments.',
+    'Previously worked as a SWE intern at RBC, where I developed and maintained production SRE tooling for core banking apps. Also previously interned at a robotics and a data management startup.',
+    'Additionally, I have a bit of an entrepreneurial background, having scaled multiple ecommerce businesses since 2020.',
+    'Outside of work and school, you can find me practicing freestyle hiphop dance, skiing, and attending concerts (I\'m an underground music enthusiast).'
   ],
 
   // Shown to the right of the bio. Same shape as a Media channel photo, so it
