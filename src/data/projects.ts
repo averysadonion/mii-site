@@ -1,7 +1,7 @@
 import type { Card } from './types'
 import XTunerLogo from '../assets/logos/tuner.png'
 import GithubIcon from '../assets/logos/github-black.svg'
-import ChromeIcon from '../assets/logos/chrome.svg'
+//import ChromeIcon from '../assets/logos/chrome.svg'
 import ResyLogo from '../assets/logos/resy.png'
 import MediumIcon from '../assets/logos/medium-icon.svg'
 import BotIcon from '../assets/logos/bot.svg'
