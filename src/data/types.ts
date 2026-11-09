@@ -78,7 +78,11 @@ export type About = {
 export type Photo = {
   /** Stable identifier, used as the React list key. */
   id: string
-  /** Imported asset URL — import from src/assets/photos, don't use public/. */
+  /**
+   * Image URL. Media photos come from the Vercel Blob manifest (see
+   * src/data/media.ts); the About avatar is an imported asset. Either way
+   * it's just a URL string.
+   */
   src: string
   alt: string
   caption?: string

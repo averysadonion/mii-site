@@ -16,4 +16,9 @@
 interface ImportMetaEnv {
   /** Public URL of the resume PDF in Vercel Blob. Unset → Resume tile greys out. */
   readonly VITE_RESUME_URL?: string
+  /**
+   * URL of photos.json in Vercel Blob; the images sit in the same folder.
+   * Unset → the Media channel shows "Photos coming soon".
+   */
+  readonly VITE_PHOTOS_MANIFEST_URL?: string
 }
