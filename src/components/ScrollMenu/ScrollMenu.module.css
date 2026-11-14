@@ -49,10 +49,12 @@
    *
    * The percentage is of the row's own width, so this holds at any size.
    *
-   * The bottom padding is unrelated: it gives the cards' box-shadows room so
-   * the overflow doesn't clip them.
+   * The top and bottom padding are unrelated: they give the cards' shadows
+   * room so the overflow doesn't clip them. The centred card always wears
+   * the highlight glow (--shadow-channel-active), which spreads about 16px
+   * above the card and 32px below it.
    */
-  padding: 0 calc(50% - var(--card-width) / 2) var(--space-3);
+  padding: var(--space-4) calc(50% - var(--card-width) / 2) var(--space-6);
 
   /*
    * Snapping: wherever a swipe or scroll lets go, the row settles with the

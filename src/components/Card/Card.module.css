@@ -94,11 +94,26 @@
   /* Anchors the STEP 3 overlay. Harmless until then. */
   position: relative;
   align-items: stretch;
+
+  transition-property: box-shadow;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
 }
 
-.card:hover {
-  border: 3px solid var(--color-accent);
-  box-shadow: var(--shadow-channel-active);
+/*
+ * Highlighted on hover, and while it is the centred card in a ScrollMenu
+ * (ScrollMenu marks that card's <li> with data-current="true"; attribute
+ * selectors aren't renamed by CSS Modules, so this can match it).
+ *
+ * The thicker edge is an inset ring inside the 1px border, as in PhotoCard,
+ * rather than a 3px border: a wider border would grow the card and nudge its
+ * contents every time the centred card changed.
+ */
+.card:hover,
+[data-current='true'] > .card {
+  box-shadow:
+    inset 0 0 0 2px var(--color-accent),
+    var(--shadow-channel-active);
 }
 
 .media {

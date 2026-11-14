@@ -38,7 +38,9 @@
  * edge with zero layout shift. It also transitions smoothly, which border
  * width does not.
  */
-.photoCard:hover {
+/* Also while it is the centred card in a ScrollMenu (see Card.module.css). */
+.photoCard:hover,
+[data-current='true'] > .photoCard {
   box-shadow:
     inset 0 0 0 2px var(--color-accent),
     var(--shadow-channel-active);
