@@ -29,7 +29,7 @@ body {
   color: var(--color-text);
   background-color: var(--color-background);
   -webkit-font-smoothing: antialiased;
-  cursor: url('../assets/textures/cursor.png'), auto;
+  cursor: url('../assets/textures/cursor.png') 18 3, auto;
 }
 
 a[href],
