@@ -157,9 +157,15 @@ export function BottomDock() {
        * screen reader would announce an unnamed "link". The icons themselves
        * are aria-hidden, because the label already says what they mean.
        */}
-      <Link to="/" className={controlClass} aria-label="Home">
-        <HomeMark className={styles.icon} aria-hidden="true" />
-      </Link>
+      {/*
+       * Each button sits in a .slot: the grooved tab that runs in from the
+       * screen edge and wraps around it. Purely decorative, so a plain div.
+       */}
+      <div className={`${styles.slot} ${styles.slotStart}`}>
+        <Link to="/" className={controlClass} aria-label="Home">
+          <HomeMark className={styles.icon} aria-hidden="true" />
+        </Link>
+      </div>
       <time className={styles.clock} dateTime={now.toISOString()}>
         <span className={styles.time}>{time}</span>
         <span className={styles.date}>{today}</span>
@@ -170,13 +176,15 @@ export function BottomDock() {
        * email app rather than a page in this site, so there is nothing for the
        * router to navigate to.
        */}
-      <a
-        href={`mailto:${identity.email}`}
-        className={controlClass}
-        aria-label={`Email ${identity.name}`}
-      >
-        <Mail className={styles.icon} aria-hidden="true" />
-      </a>
+      <div className={`${styles.slot} ${styles.slotEnd}`}>
+        <a
+          href={`mailto:${identity.email}`}
+          className={controlClass}
+          aria-label={`Email ${identity.name}`}
+        >
+          <Mail className={styles.icon} aria-hidden="true" />
+        </a>
+      </div>
     </footer>
   )
 }

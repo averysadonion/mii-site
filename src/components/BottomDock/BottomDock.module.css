@@ -18,6 +18,9 @@
    * If you move the dip in DOCK_EDGE, update this to match: dipY / 120.
    */
   --dip-line: 40%;
+  /* Side padding. The button slots read it to reach back out to the screen
+     edge, so it is a variable that the phone layout can change once. */
+  --dock-gutter: 3rem;
 
   position: relative;
   min-height: 9rem;
@@ -36,7 +39,7 @@
    * heights, and the clock's 40% would no longer land on the SVG's 40%.
    * The controls carry their own vertical padding instead.
    */
-  padding: 0 3rem;
+  padding: 0 var(--dock-gutter);
 }
 
 .curve {
@@ -87,6 +90,77 @@
   fill: none;
   stroke: var(--color-accent);
   stroke-width: 3px;
+}
+
+/*
+ * The grooved tab each button sits in: a pill that runs in from the screen
+ * edge, flat where it meets the edge and rounded around the button.
+ *
+ * Its layers, sampled from the emulator's left-button.png:
+ *   - inside   a faint grey wash over the dock (172 grey at 22%), so the tab
+ *              reads as a shallow recess
+ *   - rim      a raised lip, two bands wide: a light inner band, shaded along
+ *              the top where it faces away from the light, then a slightly
+ *              darker outer band
+ *   - a 1px highlight along the inside of the top edge
+ *
+ * --slot-gap is the space between the button and the rim. The same gap on
+ * every side makes the rounded end concentric with the round button.
+ *
+ * The negative margin pulls the tab back over the dock's gutter so it starts
+ * at the screen edge, and the matching padding keeps the button where it was.
+ */
+.slot {
+  --slot-gap: 0.55rem;
+  /* Rim band widths: the light inner band (the border) and the outer band. */
+  --rim-inner: 0.35rem;
+  --rim-outer: 0.25rem;
+  /* Rim colours. Top is the shaded part of the inner band; the rest is lit. */
+  --rim-top: #b3b5b8;
+  --rim-lit: #d4d4d9;
+  --rim-bottom: #c9cacf;
+  --rim-outer-color: #c3c4c9;
+
+  position: relative;
+  /* Above .curve, which sits at z-index 0. */
+  z-index: 1;
+  flex: none;
+  display: flex;
+  padding: var(--slot-gap);
+  border: var(--rim-inner) solid transparent;
+  /*
+   * Two backgrounds: the wash fills the inside (padding-box), and the rim
+   * gradient fills only the transparent border around it (border-box, drawn
+   * underneath and covered everywhere except the border).
+   */
+  background:
+    linear-gradient(rgb(172 172 172 / 22%), rgb(172 172 172 / 22%)) padding-box,
+    linear-gradient(
+        to bottom,
+        var(--rim-top),
+        var(--rim-lit) 30%,
+        var(--rim-lit) 70%,
+        var(--rim-bottom)
+      )
+      border-box;
+  box-shadow:
+    0 0 0 var(--rim-outer) var(--rim-outer-color),
+    inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+.slotStart {
+  margin-inline-start: calc(-1 * var(--dock-gutter));
+  padding-inline-start: calc(var(--dock-gutter) + var(--slot-gap));
+  /* No rim against the screen edge: the tab runs off it. */
+  border-inline-start-width: 0;
+  border-radius: 0 999px 999px 0;
+}
+
+.slotEnd {
+  margin-inline-end: calc(-1 * var(--dock-gutter));
+  padding-inline-end: calc(var(--dock-gutter) + var(--slot-gap));
+  border-inline-end-width: 0;
+  border-radius: 999px 0 0 999px;
 }
 
 /*
@@ -159,8 +233,9 @@
   }
 
   .dock {
+    --dock-gutter: var(--space-3);
+
     min-height: 5.5rem;
-    padding: 0 var(--space-3);
     border-top: 3px solid var(--color-accent);
     /*
      * The SVG is hidden here, so the flat bar gets the same shading in CSS.
