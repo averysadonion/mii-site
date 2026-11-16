@@ -1,4 +1,4 @@
-import avatarImg from '../assets/media/about-me.png'
+import avatarImg from '../assets/media/about-me.webp'
 import type { About } from './types'
 
 /**

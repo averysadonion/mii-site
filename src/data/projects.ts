@@ -1,13 +1,13 @@
 import type { Card } from './types'
-import XTunerLogo from '../assets/logos/tuner.png'
+import XTunerLogo from '../assets/logos/tuner.webp'
 import GithubIcon from '../assets/logos/github-black.svg'
 //import ChromeIcon from '../assets/logos/chrome.svg'
-import ResyLogo from '../assets/logos/resy.png'
+import ResyLogo from '../assets/logos/resy.webp'
 import MediumIcon from '../assets/logos/medium-icon.svg'
 import BotIcon from '../assets/logos/bot.svg'
-import DevpostIcon from '../assets/logos/devpost.png'
-import SpaceTimedojoLogo from '../assets/logos/spacetimedojo.png'
-import HoloChessImg from '../assets/media/holochess.jpg'
+import DevpostIcon from '../assets/logos/devpost.webp'
+import SpaceTimedojoLogo from '../assets/logos/spacetimedojo.webp'
+import HoloChessImg from '../assets/media/holochess.webp'
 
 /**
  * Featured project content, as Card objects.

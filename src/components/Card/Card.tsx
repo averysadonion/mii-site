@@ -39,11 +39,14 @@ export function Card({ card }: CardProps) {
        *
        * The frame renders whether or not there is an image
        * Its height comes from `aspect-ratio` in the stylesheet rather than from the image
-       * image is also loaded lazily
+       *
+       * The image loads eagerly (the default), not lazily: in a ScrollMenu the
+       * cards to the side would otherwise wait until they scrolled close before
+       * even starting to download, and pop in as you step through.
        */}
       <div className={styles.media}>
         {card.image ? (
-          <img className={styles.image} src={card.image.src} alt={card.image.alt} loading="lazy" />
+          <img className={styles.image} src={card.image.src} alt={card.image.alt} />
         ) : null}
       </div>
 

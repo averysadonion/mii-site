@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import miiImg from '../../../assets/media/about-me-channel-tile-small.png'
+import miiImg from '../../../assets/media/about-me-channel-tile-small.webp'
 import styles from './AboutThumb.module.css'
 
 /**

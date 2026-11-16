@@ -1,8 +1,8 @@
 import type { Card } from './types'
 import RBCLogo from '../assets/logos/rbc.svg'
 import KevaresImg from '../assets/logos/kevares.avif'
-import ChromaticLogo from '../assets/logos/chromaticdata_logo.png'
-import OnionImg from '../assets/logos/onion.png'
+import ChromaticLogo from '../assets/logos/chromaticdata_logo.webp'
+import OnionImg from '../assets/logos/onion.webp'
 
 /**
  * Work experience content, as Card objects — the same shape as projects.

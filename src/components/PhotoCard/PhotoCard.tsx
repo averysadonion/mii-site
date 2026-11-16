@@ -33,15 +33,13 @@ export function PhotoCard({ photo }: PhotoCardProps) {
        * The frame reserves the photo's space via aspect-ratio before the image
        * decodes, so nothing shifts on load. Its gradient shows through as a
        * placeholder while the image is still arriving.
+       *
+       * Loaded eagerly (the default), not lazily: in the ScrollMenu the photos
+       * to the side would otherwise wait until they scrolled close before even
+       * starting to download, and pop in as you step through.
        */}
       <div className={styles.frame}>
-        <img
-          className={styles.image}
-          src={photo.src}
-          alt={photo.alt}
-          loading="lazy"
-          decoding="async"
-        />
+        <img className={styles.image} src={photo.src} alt={photo.alt} decoding="async" />
       </div>
       {/* Skipped when there's no caption, so the card doesn't keep an empty gap. */}
       {photo.caption ? <figcaption className={styles.caption}>{photo.caption}</figcaption> : null}
