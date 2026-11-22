@@ -1,5 +1,6 @@
 import { Children, useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Minus, Plus } from 'lucide-react'
+import { playSound } from '../../audio/soundEffects'
 import roundButton from '../../styles/roundButton.module.css'
 import styles from './ScrollMenu.module.css'
 
@@ -114,6 +115,7 @@ export function ScrollMenu({ label, children }: ScrollMenuProps) {
     if (!list || target < 0 || target >= count) return
     pendingRef.current = target
     centreItem(list, target)
+    playSound('nextPrev')
   }
 
   const name = label.toLowerCase()

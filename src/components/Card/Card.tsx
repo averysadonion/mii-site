@@ -1,4 +1,5 @@
 import type { Card as CardData } from '../../data/types'
+import { playHoverSound } from '../../audio/soundEffects'
 import styles from './Card.module.css'
 
 /**
@@ -33,7 +34,7 @@ type CardProps = {
 
 export function Card({ card }: CardProps) {
   return (
-    <article className={styles.card}>
+    <article className={styles.card} onPointerEnter={playHoverSound}>
       {/*
        * Render media frame
        *

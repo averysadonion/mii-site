@@ -1,7 +1,8 @@
 import { Info } from 'lucide-react'
 import { useId, useLayoutEffect, useRef, useState, type AnimationEvent } from 'react'
 import { enableAudio } from '../../audio/audioContext'
-import { playMusic, preloadMusic } from '../../audio/music'
+import { playMusic, playStartupJingle, preloadMusic } from '../../audio/music'
+import { preloadSounds } from '../../audio/soundEffects'
 import styles from './StartupScreen.module.css'
 
 type Phase = 'waiting' | 'leaving' | 'done'
@@ -9,7 +10,7 @@ type Phase = 'waiting' | 'leaving' | 'done'
 /**
  * The black screen the site starts on. Its click is what lets the site play
  * audio. Afterwards the words fade out, the home page fades in from black, and
- * then the music starts.
+ * then the startup jingle and the music start together.
  *
  * Shown on every full load of "/", because a reload locks audio again. Links
  * straight to a channel (e.g. /projects) skip it, and so does navigating back
@@ -38,7 +39,8 @@ export function StartupScreen() {
      */
     if (dialog && !dialog.open) {
       dialog.showModal()
-      // Use the time spent on this screen to get the music ready.
+      // Use the time spent on this screen to get the sounds and music ready.
+      preloadSounds()
       preloadMusic()
     }
     // The dialog is covering the page now, so index.html's black can go.
@@ -52,9 +54,10 @@ export function StartupScreen() {
     enableAudio()
   }
 
-  // The end of the transition. Music only plays if enter() switched audio on.
+  // The end of the transition. Both only play if enter() switched audio on.
   function finish() {
     setPhase('done')
+    void playStartupJingle()
     void playMusic()
   }
 

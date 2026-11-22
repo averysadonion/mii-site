@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { playSound } from '../audio/soundEffects'
 import roundButton from '../styles/roundButton.module.css'
 import styles from './ChannelLayout.module.css'
 
@@ -26,7 +27,12 @@ export function ChannelLayout({ title, children }: ChannelLayoutProps) {
     <section className={styles.panel} aria-label={title}>
       <header className={styles.header}>
         {/* The dock buttons' glossy look, stretched into a pill to fit the word. */}
-        <Link to="/" viewTransition className={`${roundButton.roundButton} ${styles.back}`}>
+        <Link
+          to="/"
+          viewTransition
+          className={`${roundButton.roundButton} ${styles.back}`}
+          onClick={() => playSound('channelBack')}
+        >
           Back
         </Link>
         <h2 className={styles.title}>{title}</h2>

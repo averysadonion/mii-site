@@ -1,3 +1,4 @@
+import { playHoverSound } from '../../audio/soundEffects'
 import { PhotoCard } from '../../components/PhotoCard/PhotoCard'
 import { about } from '../../data/about'
 import { ChannelLayout } from '../../layouts/ChannelLayout'
@@ -11,7 +12,7 @@ export function AboutView() {
   return (
     <ChannelLayout title="About Mii">
       <div className={styles.about}>
-        <article className={styles.bioCard}>
+        <article className={styles.bioCard} onPointerEnter={playHoverSound}>
           {about.bio.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

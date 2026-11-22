@@ -4,6 +4,7 @@ import { IdentityHeader } from '../IdentityHeader/IdentityHeader'
 import styles from './ChannelTile.module.css'
 import { ChannelThumbnail } from '../ChannelThumbnail/ChannelThumbnail'
 import type { CSSProperties } from 'react'
+import { playHoverSound, playSound } from '../../audio/soundEffects'
 
 type ChannelTileProps = {
   channel: Channel
@@ -73,6 +74,8 @@ export function ChannelTile({ channel }: ChannelTileProps) {
     className: styles.tile,
     'data-surface': channel.surface,
     style: { '--tile-accent': channel.accent } as CSSProperties,
+    // Heard wherever the hover ring shows, so not on empty placeholder cells.
+    onPointerEnter: channel.kind === 'placeholder' ? undefined : playHoverSound,
   }
 
   const onMenu = useLocation().pathname === '/'
@@ -109,6 +112,7 @@ export function ChannelTile({ channel }: ChannelTileProps) {
           to={channel.path}
           viewTransition
           {...TileProps}
+          onClick={() => playSound('channelOpen')}
           style={transitioning && onMenu ? { viewTransitionName: 'channel-panel' } : undefined}
           aria-label={channel.ariaLabel}
         >
@@ -124,6 +128,7 @@ export function ChannelTile({ channel }: ChannelTileProps) {
         <a
           href={channel.href}
           {...TileProps}
+          onClick={() => playSound('channelOpen')}
           target="_blank"
           rel="noreferrer"
           aria-label={channel.ariaLabel}
@@ -146,6 +151,7 @@ export function ChannelTile({ channel }: ChannelTileProps) {
         <a
           href={channel.href}
           {...TileProps}
+          onClick={() => playSound('channelOpen')}
           target="_blank"
           rel="noreferrer"
           aria-label={channel.ariaLabel}

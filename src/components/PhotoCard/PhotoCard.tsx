@@ -1,4 +1,5 @@
 import type { Photo } from '../../data/types'
+import { playHoverSound } from '../../audio/soundEffects'
 import styles from './PhotoCard.module.css'
 
 /**
@@ -28,7 +29,7 @@ type PhotoCardProps = {
 
 export function PhotoCard({ photo }: PhotoCardProps) {
   return (
-    <figure className={styles.photoCard}>
+    <figure className={styles.photoCard} onPointerEnter={playHoverSound}>
       {/*
        * The frame reserves the photo's space via aspect-ratio before the image
        * decodes, so nothing shifts on load. Its gradient shows through as a
