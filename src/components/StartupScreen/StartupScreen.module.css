@@ -1,0 +1,137 @@
+/*
+ * The startup screen. Leaving happens in two steps:
+ *   1. the words fade out, leaving plain black (--motion-standard)
+ *   2. the black fades away, so the home page fades in (--motion-startup)
+ */
+
+/* The page behind can't scroll while the screen is up. */
+:root:has(.screen) {
+  overflow: hidden;
+}
+
+.screen {
+  /* Undo the browser's dialog box: centred, bordered and shrunk to fit. */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-5);
+  border: 0;
+
+  background-color: var(--color-startup-background);
+  color: var(--color-startup-text);
+  text-align: center;
+  /* When lines wrap, make them even rather than leaving one word dangling. */
+  text-wrap: balance;
+  user-select: none;
+}
+
+/* Only when open: setting display on a closed dialog would reveal it. */
+.screen[open] {
+  display: grid;
+  place-items: center;
+}
+
+/* The browser dims the page behind a modal, which would muddy the fade. */
+.screen::backdrop {
+  background: transparent;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 24vh, 14rem);
+  animation: appear var(--motion-startup) var(--ease-out) both;
+}
+
+/*
+ * Sizes follow the mockup's proportions. They scale with the window's width,
+ * are capped by its height for short landscape phones, and have a readable
+ * minimum.
+ */
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  margin: 0;
+  font-size: max(1.15rem, min(2.9vw, 5.2vh));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  color: var(--color-startup-accent);
+}
+
+.prompt {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-startup-muted);
+  font: inherit;
+  font-size: max(1.3rem, min(3.4vw, 6vh));
+  font-weight: 700;
+  line-height: 1.2;
+  /*
+   * No outline: this is the only control and it starts focused, so a box would
+   * always be drawn round it. White text is the focus indicator instead; the
+   * words dim to grey when Enter wouldn't reach them.
+   */
+  outline: none;
+}
+
+.prompt:focus {
+  color: var(--color-startup-text);
+}
+
+/* Stretches the button over the whole screen, so a click anywhere counts. */
+.prompt::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+}
+
+.hint {
+  margin: 0.6em 0 0;
+  color: var(--color-startup-muted);
+  font-size: max(0.9rem, min(2.15vw, 3.8vh));
+}
+
+/* Narrow phones wrap the title, so the icon goes above it instead of beside. */
+@media (max-width: 479px) {
+  .title {
+    flex-direction: column;
+  }
+}
+
+.screen[data-phase='leaving'] {
+  animation: disappear var(--motion-startup) ease-in-out var(--motion-standard) both;
+}
+
+.screen[data-phase='leaving'] .content {
+  animation: disappear var(--motion-standard) var(--ease-out) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes disappear {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

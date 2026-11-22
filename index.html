@@ -20,6 +20,19 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap"
     />
+
+    <!-- The home page opens on the black StartupScreen. Paint black from the
+         first frame, or the page flashes light while the JavaScript downloads.
+         StartupScreen removes the class once it is showing. -->
+    <style>
+      html.starting,
+      html.starting body {
+        background: #000;
+      }
+    </style>
+    <script>
+      if (location.pathname === '/') document.documentElement.classList.add('starting')
+    </script>
   </head>
   <body>
     <div id="root"></div>

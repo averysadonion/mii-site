@@ -86,6 +86,8 @@
   --motion-standard: 240ms;
   /* The channel tiles' hover ring fading out: slow enough to watch it go. */
   --motion-slow: 300ms;
+  /* The startup screen's text fading in, and the home page fading in after. */
+  --motion-startup: 800ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
 
   /* ---- Layering ---- */
@@ -122,6 +124,12 @@
   --color-arrow-mid: #c6f7ff;
   --color-arrow-bottom: #4ad6ff;
   --color-arrow-outline: #1d4f9e;
+
+  /* The black startup screen. */
+  --color-startup-background: #000000;
+  --color-startup-text: #ffffff;
+  --color-startup-muted: #c4c4c4;
+  --color-startup-accent: #22d8f5;
 }
 
 /*
@@ -134,5 +142,6 @@
     --motion-fast: 0ms;
     --motion-standard: 0ms;
     --motion-slow: 0ms;
+    --motion-startup: 0ms;
   }
 }

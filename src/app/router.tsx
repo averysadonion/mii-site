@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Link } from 'react-router'
 import { AboutView } from '../features/about/AboutView'
 import { ContactView } from '../features/contact/ContactView'
 import { ExperienceView } from '../features/experience/ExperienceView'
@@ -38,7 +38,8 @@ export const router = createBrowserRouter([
       <main>
         <h1>Channel not found</h1>
         <p>That address does not match a channel.</p>
-        <a href="/">Back to the menu</a>
+        {/* A <Link>, not an <a>: a full page load would stop the music. */}
+        <Link to="/">Back to the menu</Link>
       </main>
     ),
   },
