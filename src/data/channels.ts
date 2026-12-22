@@ -9,8 +9,8 @@ import type { Channel } from './types'
  *
  *   identity  | about     | projects     | experience
  *   resume    | github    | linkedin     | media (greyed)
- *   interests | coming    | coming       | coming
- *   (greyed)  | soon      | soon         | soon
+ *   interests | friends   | coming       | coming
+ *   (greyed)  |           | soon         | soon
  *
  * Keep this at 12 entries so the desktop 4 x 3 grid stays complete. Empty
  * slots are `placeholder` cells, which is also what the real Wii menu shows.
@@ -119,6 +119,17 @@ export const channels: Channel[] = [
     ariaLabel: 'Interests channel',
   },
   {
+    id: 'friends',
+    title: 'Friends',
+    kind: 'internal',
+    path: '/friends',
+    artwork: 'friends',
+    // Solid for the white title; the thumbnail covers the colour itself.
+    accent: '#3d3836',
+    surface: 'solid',
+    ariaLabel: 'Friends channel',
+  },
+  {
     id: 'coming-soon-1',
     title: 'More coming soon',
     kind: 'placeholder',
@@ -127,13 +138,6 @@ export const channels: Channel[] = [
   },
   {
     id: 'coming-soon-2',
-    title: 'More coming soon',
-    kind: 'placeholder',
-    artwork: 'coming-soon',
-    ariaLabel: 'Empty channel slot, more coming soon',
-  },
-  {
-    id: 'coming-soon-3',
     title: 'More coming soon',
     kind: 'placeholder',
     artwork: 'coming-soon',

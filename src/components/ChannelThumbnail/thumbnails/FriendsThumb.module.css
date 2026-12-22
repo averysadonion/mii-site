@@ -1,0 +1,39 @@
+/*
+ * Covers the whole tile, not just the frame: up past the title (its line, the
+ * gap under it and the tile's padding) and out through the padding on the
+ * other sides. The tile clips it at its rounded corners.
+ */
+.thumb {
+  position: absolute;
+  inset: -2.7rem -0.9rem -0.9rem;
+}
+
+/*
+ * Drawn slightly larger than the tile, so there's always picture left to slide
+ * into view. The base position is the middle of the drift, which is where it
+ * rests under reduced motion.
+ */
+.crowd {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.08;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    translate: -3% 1%;
+  }
+  to {
+    translate: 3% -1%;
+  }
+}
+
+/* Darkens the top, so the white title reads against pale faces. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent 45%);
+}

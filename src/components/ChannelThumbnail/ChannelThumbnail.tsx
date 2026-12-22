@@ -5,6 +5,7 @@ import { AboutThumb } from './thumbnails/AboutThumb'
 import { DiscThumb } from './thumbnails/DiscThumb'
 import { GitHubThumb, LinkedInThumb } from './thumbnails/BrandThumb'
 import { ExperienceThumb } from './thumbnails/ExperienceThumb'
+import { FriendsThumb } from './thumbnails/FriendsThumb'
 import { MediaThumb } from './thumbnails/MediaThumb'
 import { ProjectsThumb } from './thumbnails/ProjectsThumb'
 import { ResumeThumb } from './thumbnails/ResumeThumb'
@@ -50,6 +51,7 @@ const THUMBNAILS: Record<string, ComponentType> = {
   experience: ExperienceThumb,
   resume: ResumeThumb,
   media: MediaThumb,
+  friends: FriendsThumb,
   github: GitHubThumb,
   linkedin: LinkedInThumb,
   'coming-soon': StaticThumb,

@@ -88,6 +88,22 @@ export type Photo = {
   caption?: string
 }
 
+/**
+ * One Mii in the Friends channel.
+ *
+ * Its pictures aren't listed here: they are src/assets/friends/<id>.webp and
+ * <id>.avif, made from a Mii Creator export by scripts/convert-mii.py.
+ */
+export type Friend = {
+  /** Stable identifier: the React key, and the name of the picture files. */
+  id: string
+  name: string
+  /** Optional line under the name in the bubble, e.g. "Software engineer". */
+  role?: string
+  /** Their website, opened in a new tab. */
+  href: string
+}
+
 export type CardLink = {
   /** Accessible label, e.g. "X Tuner source on GitHub". Never just "link". */
   label: string

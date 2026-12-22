@@ -2,6 +2,7 @@ import { createBrowserRouter, Link } from 'react-router'
 import { AboutView } from '../features/about/AboutView'
 import { ContactView } from '../features/contact/ContactView'
 import { ExperienceView } from '../features/experience/ExperienceView'
+import { FriendsView } from '../features/friends/FriendsView'
 import { InterestsView } from '../features/interests/InterestsView'
 import { MediaView } from '../features/media/MediaView'
 import { ProjectDetailView } from '../features/projects/ProjectDetailView'
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
       { path: 'experience', element: <ExperienceView /> },
       { path: 'projects', element: <ProjectsView /> },
       { path: 'projects/:projectId', element: <ProjectDetailView /> },
+      { path: 'friends', element: <FriendsView /> },
       { path: 'interests', element: <InterestsView /> },
       { path: 'media', element: <MediaView /> },
       { path: 'contact', element: <ContactView /> },

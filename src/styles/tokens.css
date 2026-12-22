@@ -125,6 +125,17 @@
   --color-arrow-bottom: #4ad6ff;
   --color-arrow-outline: #1d4f9e;
 
+  /*
+   * The Friends channel. The bars are the same brushed silver as the dock, a
+   * little lighter; the sky is what shows while the plaza is downloading.
+   */
+  --color-bar-top: #f4f5f8;
+  --color-bar-mid: #dfe1e8;
+  --color-bar-bottom: #cfd2db;
+  --color-sky: #3f9ff5;
+  --color-glow: #22d8f5;
+  --color-online: #35c759;
+
   /* The black startup screen. */
   --color-startup-background: #000000;
   --color-startup-text: #ffffff;
