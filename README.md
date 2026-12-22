@@ -39,7 +39,7 @@ Run `npm run lint && npm run typecheck && npm run build` before pushing.
 
 **All portfolio copy, URLs and media references live in [`src/data/`](src/data/).**
 Components never contain portfolio text. To change what the site says, you should
-only ever need to edit these five files:
+only ever need to edit these six files:
 
 | File | Holds |
 | --- | --- |
@@ -47,6 +47,7 @@ only ever need to edit these five files:
 | [`projects.ts`](src/data/projects.ts) | Featured projects + the Digital Onion case study |
 | [`experience.ts`](src/data/experience.ts) | Work history |
 | [`media.ts`](src/data/media.ts) | Photos for the Media channel |
+| [`friends.ts`](src/data/friends.ts) | Colleagues in the Friends channel |
 | [`identity.ts`](src/data/identity.ts) | Name, tagline, contact email |
 
 Two things worth knowing:
@@ -72,11 +73,37 @@ five slots mean different things by context:
 Append a `Card` to the `projects` array in `projects.ts`. That is the whole change —
 it appears in the Projects index and gets its own detail route automatically.
 
+### Adding a friend
+
+1. In the [Mii Creator](https://mii.nxw.pw/app), open their Mii's custom render, pick
+   a pose, then **Render → Export animated video (WebM)**. Accept the green background
+   and leave the camera where it is.
+2. Convert it. This removes the background and writes a small still plus the hover
+   animation into `src/assets/friends/`:
+
+   ```bash
+   python3 scripts/convert-mii.py ~/Downloads/their_export.webm alex
+   ```
+
+   Needs `brew install libavif` and
+   `pip install numpy opencv-python-headless pillow`.
+3. Add them to [`friends.ts`](src/data/friends.ts), using that same id (`alex`).
+4. Export a PNG headshot of their Mii too. The channel's thumbnail is a placeholder
+   crowd until there are enough Miis for some variety; this replaces it with one made
+   from everyone's headshots:
+
+   ```bash
+   python3 scripts/make-friends-tile.py ~/Downloads/*_render_headshot.png
+   ```
+
+Everyone spaces themselves out across the plaza, so there is no layout to adjust. Poses
+that start and end standing still loop most cleanly.
+
 ---
 
 ## Missing content checklist
 
-56 `TODO` markers remain. List them at any time with:
+16 `TODO` markers remain. List them at any time with:
 
 ```bash
 grep -rn "TODO" src/
@@ -105,6 +132,7 @@ field was left explicitly unresolved rather than filled with a plausible placeho
 - [ ] **About Me** and **Interests** copy.
 - [ ] **Media / Photos** — this channel comes from the mockup rather than the spec,
       and what belongs in it has not been decided.
+- [ ] **Friends** — the five in `friends.ts` linking to example.com are stand-ins.
 - [ ] **Project media** — logos for X Tuner and RBC, board photos for HoloChess.
 
 ### Visual (Day 2)

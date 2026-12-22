@@ -1,0 +1,168 @@
+.panel {
+  /* How far the bars' curved corners reach into the plaza. */
+  --curve: 1.25rem;
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-sky);
+  view-transition-name: channel-panel;
+}
+
+/*
+ * For screen readers only: the design has no visible title, but every other
+ * channel has a heading to land on.
+ */
+.heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Both bars: brushed silver with faint pinstripes, lit from above. */
+.topBar,
+.bottomBar {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  background-image:
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 35%) 0 1px, transparent 1px 4px),
+    linear-gradient(
+      to bottom,
+      var(--color-bar-top),
+      var(--color-bar-mid) 60%,
+      var(--color-bar-bottom)
+    );
+}
+
+.topBar {
+  height: 2rem;
+  border-bottom: 2px solid var(--color-surface);
+  border-radius: 0 0 4rem 4rem / 0 0 var(--curve) var(--curve);
+  box-shadow: 0 2px 8px rgb(32 39 43 / 25%);
+}
+
+/* Slides under both bars, so the plaza shows through their curved corners. */
+.stage {
+  flex: 1;
+  min-height: 0;
+  margin-block: calc(-1 * var(--curve));
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  container-type: size;
+  /* Keeps the Miis' z-indexes among themselves, below both bars. */
+  isolation: isolate;
+}
+
+/*
+ * At least 1.5 times as wide as it is tall, so a tall phone gets a plaza to
+ * swipe along rather than everyone squeezed into a strip. Also a container
+ * itself: that's what crowdLayout's cqw and cqh measure.
+ */
+.scene {
+  position: relative;
+  width: max(100cqw, 150cqh);
+  height: 100cqh;
+  container-type: size;
+}
+
+/*
+ * Pinned to the bottom, so any cropping takes sky and the paving everyone
+ * stands on is always there.
+ */
+.plaza {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* No box of its own: each Mii is positioned directly in the scene. */
+.crowd {
+  margin: 0;
+  padding: 0;
+}
+
+.bottomBar {
+  display: grid;
+  /* Equal outer columns, so the hint is centred on the screen. */
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 2rem;
+  border-top: 3px solid var(--color-accent);
+  border-radius: 4rem 4rem 0 0 / var(--curve) var(--curve) 0 0;
+  box-shadow: 0 -2px 8px rgb(32 39 43 / 20%);
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+}
+
+.bottomBar > a {
+  justify-self: start;
+}
+
+.hint,
+.counter {
+  margin: 0;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+/* A small green lamp: a highlight near the top, and a glow around it. */
+.light {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background-color: var(--color-online);
+  background-image: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 80%), transparent 45%);
+  box-shadow: 0 0 8px var(--color-online);
+}
+
+/* Phone: the hint gets its own line above the other two. */
+@media (max-width: 699px) {
+  .bottomBar {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 1.1rem 0.9rem;
+    font-size: 1rem;
+  }
+
+  .hint {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+}
+
+/* A phone held sideways: slimmer bars, so the plaza keeps its room. */
+@media (max-height: 480px) {
+  .topBar {
+    height: 0.9rem;
+  }
+
+  .panel {
+    --curve: 0.6rem;
+  }
+
+  .bottomBar {
+    padding-block: 0.45rem;
+  }
+}

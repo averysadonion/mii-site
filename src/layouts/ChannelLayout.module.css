@@ -17,26 +17,6 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-/*
- * The back button's look (gloss, cyan ring, hover pop, focus outline) comes
- * from the shared roundButton style. That style is a circle, so this swaps
- * its 50% radius for a pill shape that fits the word.
- *
- * Same outer size as the original plain pill (0.4rem 0.9rem padding inside a
- * 1px border). roundButton's ring is 3px, 2px thicker per side, so the
- * padding gives those 2px back.
- *
- * `.header .back`, not just `.back`: roundButton also sets border-radius and
- * padding with a single class, and with equal specificity whichever stylesheet
- * happens to load last wins. Two classes always beat one, so these win
- * regardless of load order.
- */
-.header .back {
-  flex: none;
-  padding: calc(0.4rem - 2px) calc(0.9rem - 2px);
-  border-radius: var(--radius-pill);
-}
-
 .title {
   margin: 0;
   font-size: 1.25rem;

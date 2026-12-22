@@ -11,7 +11,7 @@ import styles from './AboutThumb.module.css'
  *   │      △  /     \   ⬠      ⬡   │  behind a large Mii, cropped at the
  *   └────────┴───────┴─────────────┘  waist by the tile's bottom edge
  *
- * The image is a trimmed, 720px-tall copy of about-me-channel-tile.png; the
+ * The image is a trimmed, 720px-tall WebP of the Mii Creator's PNG export; the
  * full-size original is far heavier than a tile needs.
  */
 
