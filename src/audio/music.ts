@@ -25,7 +25,7 @@ import { loadAudio } from './loadAudio'
  * loud as the menu's, so half the number makes them sound the same.
  */
 const MENU_VOLUME = 0.5
-const PLAZA_VOLUME = 0.25
+const PLAZA_VOLUME = 0.5
 const STARTUP_VOLUME = 0.5
 
 /** How long a track takes to fade out before the next one starts. */
