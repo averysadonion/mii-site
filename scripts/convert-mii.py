@@ -113,6 +113,23 @@ def find_feet(rgba):
     return (int(columns.min()) + int(columns.max())) // 2, bottom
 
 
+def find_motion_start(frames, colour):
+    """
+    The last frame before the Mii visibly moves.
+
+    The creator's poses open with up to a second of standing still. Played from
+    the top, that reads as lag: you hover and nothing happens.
+    """
+    first = frames[0].astype(np.int16)
+    figure = (np.abs(first - colour).max(axis=-1) > 60).sum()
+    # How much of the Mii differs from its opening pose, frame by frame.
+    change = [(np.abs(f - first).max(axis=-1) > 40).sum() / figure for f in frames]
+    # A tenth of the pose's biggest movement: past breathing, but still the
+    # start of the move, whether the pose is a jump or a gentle sway.
+    moving = next(i for i, amount in enumerate(change) if amount >= max(change) * 0.1)
+    return max(0, moving - 1)
+
+
 def place(rgba, feet):
     """Copies the Mii onto the shared canvas with its feet on the mark."""
     canvas = np.zeros((CANVAS_H, CANVAS_W, 4), np.uint8)
@@ -136,7 +153,15 @@ def main():
 
     frames, source_fps = read_frames(args.video)
     step = max(1, round(source_fps / FPS))
+    frames = frames[::step]
     colour, channel = find_backdrop(frames[0])
+
+    # Start on the movement and play the standing still last, where it becomes
+    # the pause between waves. The clip loops, so nothing is lost.
+    start = find_motion_start(frames, colour)
+    frames = frames[start:] + frames[:start]
+    print(f"moved {start * step / source_fps:.2f}s of standing still to the end")
+
     feet = find_feet(cut_out(frames[0], colour, channel))
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -158,7 +183,7 @@ def main():
             return str(path)
 
         with ThreadPoolExecutor(4) as pool:
-            paths = list(pool.map(write, enumerate(frames[::step])))
+            paths = list(pool.map(write, enumerate(frames)))
 
         quality = str(args.quality)
         command = ["avifenc", "--fps", str(round(source_fps / step)), "-q", quality, "--qalpha", quality]

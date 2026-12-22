@@ -1,8 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import plazaImg from '../../assets/media/friends-plaza.webp'
 import { BackButton } from '../../components/BackButton/BackButton'
 import { FriendMii } from '../../components/FriendMii/FriendMii'
+import { getAnimationUrl } from '../../components/FriendMii/friendMedia'
 import { friends } from '../../data/friends'
+import { preloadAnimations } from '../../hooks/useMiiAnimation'
 import { getSpot } from './crowdLayout'
 import styles from './FriendsView.module.css'
 
@@ -32,6 +34,12 @@ export function FriendsView() {
     const element = stage.current
     if (element) element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2
   }, [])
+
+  // Returning the stop function makes it the cleanup, for leaving the channel.
+  useEffect(
+    () => preloadAnimations(friends.flatMap((friend) => getAnimationUrl(friend.id) ?? [])),
+    [],
+  )
 
   return (
     <section className={styles.panel} aria-label="Friends">
