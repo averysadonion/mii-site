@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import plazaImg from '../../assets/media/friends-plaza.webp'
+import { setMusicTrack } from '../../audio/music'
 import { BackButton } from '../../components/BackButton/BackButton'
 import { FriendMii } from '../../components/FriendMii/FriendMii'
 import { getAnimationUrl } from '../../components/FriendMii/friendMedia'
@@ -33,6 +34,12 @@ export function FriendsView() {
   useLayoutEffect(() => {
     const element = stage.current
     if (element) element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2
+  }, [])
+
+  // The plaza has its own music; leaving by any route brings the menu's back.
+  useEffect(() => {
+    setMusicTrack('plaza')
+    return () => setMusicTrack('menu')
   }, [])
 
   // Returning the stop function makes it the cleanup, for leaving the channel.

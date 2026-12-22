@@ -1,7 +1,7 @@
 import { Info } from 'lucide-react'
 import { useId, useLayoutEffect, useRef, useState, type AnimationEvent } from 'react'
 import { enableAudio } from '../../audio/audioContext'
-import { playMusic, playStartupJingle, preloadMusic } from '../../audio/music'
+import { playMusic, playStartupJingle, preloadMusic, unlockMusic } from '../../audio/music'
 import { preloadSounds } from '../../audio/soundEffects'
 import styles from './StartupScreen.module.css'
 
@@ -52,6 +52,7 @@ export function StartupScreen() {
   function enter() {
     setPhase('leaving')
     enableAudio()
+    unlockMusic()
   }
 
   // The end of the transition. Both only play if enter() switched audio on.
