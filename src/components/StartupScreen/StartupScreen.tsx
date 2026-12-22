@@ -85,7 +85,7 @@ export function StartupScreen() {
       <div className={styles.content}>
         <h1 id={titleId} className={styles.title}>
           <Info className={styles.icon} aria-hidden="true" />
-          Welcome to my portfolio
+          Welcome
         </h1>
         <div>
           <button type="button" className={styles.prompt} aria-describedby={hintId} onClick={enter}>
