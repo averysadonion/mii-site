@@ -125,7 +125,7 @@ field was left explicitly unresolved rather than filled with a plausible placeho
 - [ ] **About Me** and **Interests** copy.
 - [ ] **Media / Photos** — this channel comes from the mockup rather than the spec,
       and what belongs in it has not been decided.
-- [ ] **Friends** — all eight in `friends.ts` are stand-ins linking to example.com.
+- [ ] **Friends** — the five in `friends.ts` linking to example.com are stand-ins.
 - [ ] **Project media** — logos for X Tuner and RBC, board photos for HoloChess.
 
 ### Visual (Day 2)

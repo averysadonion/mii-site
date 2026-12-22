@@ -81,6 +81,27 @@ def find_backdrop(frame):
     return colour, channel
 
 
+def find_slivers(level, spill, edge):
+    """
+    Backdrop showing through gaps too narrow to contain any pure backdrop, like
+    the space between two trouser legs.
+
+    These are backdrop-coloured patches, only a few px wide, that run into the
+    known edge. A shirt in that colour is far wider, so it stays.
+    """
+    tinted = ((spill > 25) & (spill > level * 0.5)).astype(np.uint8)
+    width = cv2.distanceTransform(tinted, cv2.DIST_L2, 3)
+    count, patches = cv2.connectedComponents(tinted & ~edge)
+    slivers = np.zeros(edge.shape, bool)
+    near_edge = cv2.dilate(edge.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    for number in range(1, count):
+        patch = patches == number
+        if width[patch].max() <= 4 and (patch & near_edge).any():
+            slivers |= patch
+    # One px more on each side, for the blended pixels along the gap.
+    return cv2.dilate(slivers.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+
+
 def cut_out(frame, colour, channel):
     """Removes the backdrop, returning RGBA."""
     pixels = frame.astype(np.float32)
@@ -92,6 +113,7 @@ def cut_out(frame, colour, channel):
     # this, a green shirt on a green background would turn into a hole.
     backdrop = (np.abs(pixels - colour).max(axis=-1) < 40).astype(np.uint8)
     edge = cv2.dilate(backdrop, np.ones((9, 9), np.uint8)) > 0
+    edge |= find_slivers(pixels[..., channel], spill, edge)
     alpha = np.where(edge, alpha, 1.0)
     alpha = np.clip((alpha - 0.06) / 0.88, 0, 1)
 
