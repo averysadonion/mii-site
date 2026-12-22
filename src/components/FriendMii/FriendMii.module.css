@@ -98,11 +98,11 @@
 }
 
 .ring {
-  border: max(2px, calc(var(--size) * 0.012)) solid var(--color-glow);
+  border: max(2px, calc(var(--size) * 0.012)) solid var(--color-accent);
   background-color: rgb(255 255 255 / 25%);
   box-shadow:
-    0 0 calc(var(--size) * 0.045) var(--color-glow),
-    inset 0 0 calc(var(--size) * 0.045) var(--color-glow);
+    0 0 calc(var(--size) * 0.045) var(--color-accent),
+    inset 0 0 calc(var(--size) * 0.045) var(--color-accent);
   opacity: 0;
   scale: 0.6;
   transition:
@@ -148,7 +148,7 @@
   max-width: 14rem;
   width: max-content;
   padding: 0.6rem 1.1rem 0.7rem;
-  border: 3px solid var(--color-glow);
+  border: 3px solid var(--color-accent);
   border-radius: 1.1rem;
   background-color: var(--color-surface);
   box-shadow: var(--shadow-channel);
@@ -182,7 +182,7 @@
   left: 50%;
   width: 1rem;
   height: 1rem;
-  border: solid var(--color-glow);
+  border: solid var(--color-accent);
   border-width: 0 3px 3px 0;
   background-color: var(--color-surface);
   translate: -50% 0;
