@@ -84,6 +84,8 @@ export type Photo = {
    * it's just a URL string.
    */
   src: string
+  /** For an animated src: a still to show visitors who prefer reduced motion. */
+  still?: string
   alt: string
   caption?: string
 }

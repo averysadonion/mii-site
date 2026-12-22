@@ -11,6 +11,11 @@ writes, into src/assets/friends/:
 
 "alex" must match the friend's `id` in src/data/friends.ts.
 
+The About page's Mii is made the same way, but larger and smoother, since it
+is shown bigger and always moving. This writes src/assets/media/about-me.*:
+
+    python3 scripts/convert-mii.py ~/Downloads/hani.webm about-me --avatar
+
 In the creator (https://mii.nxw.pw/app): Render > Custom render, pick a pose,
 then Render > "Export animated video (WebM)" and accept the green background.
 Leave the camera alone, so everyone comes out at the same scale. Someone
@@ -39,7 +44,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-OUT_DIR = Path(__file__).resolve().parent.parent / "src" / "assets" / "friends"
+ASSETS_DIR = Path(__file__).resolve().parent.parent / "src" / "assets"
 
 # The export is 1024 x 1024. Every Mii is cut out onto the same canvas, feet at
 # the same spot, so the page can place them all with one set of numbers.
@@ -51,6 +56,10 @@ FEET_Y = 840
 # for a retina screen without paying for pixels nobody sees.
 SCALE = 0.625
 FPS = 20
+
+# The same for --avatar: the About card's frame is up to ~450 CSS px tall.
+AVATAR_SCALE = 1
+AVATAR_FPS = 30
 
 
 def read_frames(path: Path):
@@ -152,14 +161,14 @@ def find_motion_start(frames, colour):
     return max(0, moving - 1)
 
 
-def place(rgba, feet):
+def place(rgba, feet, scale):
     """Copies the Mii onto the shared canvas with its feet on the mark."""
     canvas = np.zeros((CANVAS_H, CANVAS_W, 4), np.uint8)
     dx, dy = CANVAS_W // 2 - feet[0], FEET_Y - feet[1]
     x0, x1 = max(0, dx), min(CANVAS_W, dx + rgba.shape[1])
     y0, y1 = max(0, dy), min(CANVAS_H, dy + rgba.shape[0])
     canvas[y0:y1, x0:x1] = rgba[y0 - dy : y1 - dy, x0 - dx : x1 - dx]
-    size = (round(CANVAS_W * SCALE), round(CANVAS_H * SCALE))
+    size = (round(CANVAS_W * scale), round(CANVAS_H * scale))
     return Image.fromarray(canvas).resize(size, Image.LANCZOS)
 
 
@@ -168,13 +177,17 @@ def main():
     parser.add_argument("video", type=Path)
     parser.add_argument("id", help="the friend's id in src/data/friends.ts")
     parser.add_argument("--quality", type=int, default=50, help="animation quality, 0-100 (default 50)")
+    parser.add_argument("--avatar", action="store_true", help="make the About page's Mii instead of a friend")
     args = parser.parse_args()
+    out_dir = ASSETS_DIR / ("media" if args.avatar else "friends")
+    scale = AVATAR_SCALE if args.avatar else SCALE
+    fps = AVATAR_FPS if args.avatar else FPS
 
     if not shutil.which("avifenc"):
         sys.exit("avifenc not found. Install it with: brew install libavif")
 
     frames, source_fps = read_frames(args.video)
-    step = max(1, round(source_fps / FPS))
+    step = max(1, round(source_fps / fps))
     frames = frames[::step]
     colour, channel = find_backdrop(frames[0])
 
@@ -186,19 +199,20 @@ def main():
 
     feet = find_feet(cut_out(frames[0], colour, channel))
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    still = OUT_DIR / f"{args.id}.webp"
-    animation = OUT_DIR / f"{args.id}.avif"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    still = out_dir / f"{args.id}.webp"
+    animation = out_dir / f"{args.id}.avif"
 
     with tempfile.TemporaryDirectory() as tmp:
 
         def write(job):
             number, frame = job
-            image = place(cut_out(frame, colour, channel), feet)
+            image = place(cut_out(frame, colour, channel), feet, scale)
             if number == 0:
                 # Trimmed at the top of the head, so the picture's height is the
                 # Mii's own height and the page can put the bubble just above it.
-                top = image.getchannel("A").point(lambda v: 255 * (v > 24)).getbbox()[1]
+                # The avatar's stays whole, so it lines up with the animation.
+                top = 0 if args.avatar else image.getchannel("A").point(lambda v: 255 * (v > 24)).getbbox()[1]
                 image.crop((0, top, *image.size)).save(still, quality=85, method=6)
             path = Path(tmp) / f"{number:04d}.png"
             image.save(path, compress_level=1)
@@ -215,7 +229,7 @@ def main():
             sys.exit(result.stderr or result.stdout)
 
     for path in (still, animation):
-        print(f"{path.relative_to(OUT_DIR.parent.parent.parent)}  {path.stat().st_size / 1024:.0f} KB")
+        print(f"{path.relative_to(ASSETS_DIR.parent.parent)}  {path.stat().st_size / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

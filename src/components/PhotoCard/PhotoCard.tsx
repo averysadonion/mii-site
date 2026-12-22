@@ -40,7 +40,12 @@ export function PhotoCard({ photo }: PhotoCardProps) {
        * starting to download, and pop in as you step through.
        */}
       <div className={styles.frame}>
-        <img className={styles.image} src={photo.src} alt={photo.alt} decoding="async" />
+        <picture>
+          {photo.still ? (
+            <source media="(prefers-reduced-motion: reduce)" srcSet={photo.still} />
+          ) : null}
+          <img className={styles.image} src={photo.src} alt={photo.alt} decoding="async" />
+        </picture>
       </div>
       {/* Skipped when there's no caption, so the card doesn't keep an empty gap. */}
       {photo.caption ? <figcaption className={styles.caption}>{photo.caption}</figcaption> : null}

@@ -1,4 +1,5 @@
-import avatarImg from '../assets/media/about-me.webp'
+import avatarAnimation from '../assets/media/about-me.avif'
+import avatarStill from '../assets/media/about-me.webp'
 import type { About } from './types'
 
 /**
@@ -20,10 +21,12 @@ export const about: About = {
 
   // Shown to the right of the bio. Same shape as a Media channel photo, so it
   // renders with PhotoCard. The frame is portrait and crops to the centre.
+  // Both files come from scripts/convert-mii.py, run with --avatar.
   avatar: {
     id: 'avatar',
-    src: avatarImg,
-    alt: 'Hani as a 3D Mii-style character: curly hair, glasses and a beard, wearing a black hoodie and backpack, waving.',
+    src: avatarAnimation,
+    still: avatarStill,
+    alt: 'Hani as a Mii: black hair, glasses and a beard, wearing a dark jacket with headphones around his neck, striking poses.',
     //caption: 'Me, Mii-style',
   },
 }
