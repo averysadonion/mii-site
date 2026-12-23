@@ -117,6 +117,15 @@
   --color-button-icon: #6b7177;
 
   /*
+   * The back button, sampled from the Wii's "Wii Menu" button: a pale blue
+   * body, a near-white shine, blue-grey shading at the edges, dark grey text.
+   */
+  --color-pill: #e1e6ed;
+  --color-pill-shine: #fafcfd;
+  --color-pill-shade: #b4c3d6;
+  --color-button-text: #434446;
+
+  /*
    * ScrollMenu's resting arrows: a bright cyan, palest through the middle,
    * with a dark blue outline.
    */

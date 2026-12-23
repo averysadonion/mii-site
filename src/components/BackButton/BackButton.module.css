@@ -1,19 +1,73 @@
 /*
- * The back button's look (gloss, cyan ring, hover pop, focus outline) comes
- * from the shared roundButton style. That style is a circle, so this swaps
- * its 50% radius for a pill shape that fits the word.
+ * The back button: a wide, pale pill like the Wii's own "Wii Menu" button.
  *
- * Same outer size as the original plain pill (0.4rem 0.9rem padding inside a
- * 1px border). roundButton's ring is 3px, 2px thicker per side, so the
- * padding gives those 2px back.
+ * The cyan ring, hover pop, press squash and focus outline come from the
+ * shared roundButton style. The shape and the finish are its own: paler and
+ * bluer than the dock's silver, with a crisp swoop of shine, not a soft glow.
  *
- * `a.back`, not just `.back`: roundButton also sets border-radius and padding
+ * Everything is in em, so font-size alone resizes the whole button and it
+ * keeps its proportions.
+ *
+ * `a.back`, not just `.back`: roundButton sets many of the same properties
  * with a single class, and with equal specificity whichever stylesheet
  * happens to load last wins. An element plus a class always beats one class,
  * so these win regardless of load order.
  */
 a.back {
+  /* Shading inside the edge, deepest along the bottom, for the rounded look. */
+  --shading: inset 0 -0.3em 0.45em var(--color-pill-shade), inset 0 0 0.3em var(--color-pill-shade);
+
   flex: none;
-  padding: calc(0.4rem - 2px) calc(0.9rem - 2px);
+  box-sizing: border-box;
+  width: 8.4em;
+  height: 2.6em;
+  border-width: 2px;
   border-radius: var(--radius-pill);
+  background: var(--color-pill);
+  box-shadow: var(--shading), var(--shadow-channel);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-button-text);
+  /* Keeps the shine's z-index inside the button. */
+  isolation: isolate;
+}
+
+/* roundButton's hover glow, with this button's own shading. */
+a.back:hover,
+a.back:focus-visible {
+  box-shadow: var(--shading), var(--shadow-channel-active);
+}
+
+/* roundButton's soft oval gloss, replaced by the swoop below. */
+a.back::after {
+  content: none;
+}
+
+/*
+ * The shine (the path is in BackButton.tsx). Behind the word, so it never
+ * washes the text out.
+ */
+.shine {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-pill-shine);
+  pointer-events: none;
+}
+
+/* A little smaller on phones, so it leaves room for what's beside it. */
+@media (max-width: 699px) {
+  a.back {
+    font-size: 1.05rem;
+  }
+}
+
+/* A phone held sideways: slim enough for the Friends channel's slim bars. */
+@media (max-height: 480px) {
+  a.back {
+    font-size: 0.85rem;
+  }
 }
