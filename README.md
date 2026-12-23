@@ -88,12 +88,11 @@ it appears in the Projects index and gets its own detail route automatically.
    Needs `brew install libavif` and
    `pip install numpy opencv-python-headless pillow`.
 3. Add them to [`friends.ts`](src/data/friends.ts), using that same id (`alex`).
-4. Export a PNG headshot of their Mii too. The channel's thumbnail is a placeholder
-   crowd until there are enough Miis for some variety; this replaces it with one made
-   from everyone's headshots:
+4. Export a PNG headshot of their Mii too. The channel's thumbnail is a crowd made from
+   everyone's headshots, so rebuild it with all of them:
 
    ```bash
-   python3 scripts/make-friends-tile.py ~/Downloads/*_render_headshot.png
+   python3 scripts/make-friends-tile.py ~/Downloads/*_render_headshot*.png
    ```
 
 Everyone spaces themselves out across the plaza, so there is no layout to adjust. Poses
