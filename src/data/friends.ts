@@ -22,5 +22,6 @@ export const friends: Friend[] = [
   //{ id: 'jamie', name: 'Jamie', href: 'https://example.com' },
   { id: 'anthony', name: 'Anthony', href: 'https://www.anthonypham.ca/' },
   { id: 'vedant', name: 'Vedant', href: 'https://vet.ink/' },
+  { id: 'rajan', name: 'Rajan', href: 'https://chavada.vercel.app/' },
   //{ id: 'priya', name: 'Priya', href: 'https://example.com' },
 ]
