@@ -191,6 +191,11 @@ def main():
     frames = frames[::step]
     colour, channel = find_backdrop(frames[0])
 
+    # Some clips end on a copy of their first frame. Shown twice, it makes a
+    # small hitch in every loop of a steady movement, like a spin.
+    if len(frames) > 1 and np.abs(frames[-1].astype(np.int16) - frames[0]).mean() < 0.5:
+        frames.pop()
+
     # Start on the movement and play the standing still last, where it becomes
     # the pause between waves. The clip loops, so nothing is lost.
     start = find_motion_start(frames, colour)
